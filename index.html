@@ -1,0 +1,3502 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ATELIER VÉRTICE — Calças de Alfaiataria & Denim Contemporâneo</title>
+  <meta name="description" content="Curadoria exclusiva de calças de alfaiataria, wide leg, jeans premium e linho puro. Design atemporal, corte impecável e atendimento personalizado." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            stone: {
+              50: '#FAF9F6',
+              100: '#F4F1EA',
+              200: '#E7E2D8',
+              300: '#D4CCC0',
+              400: '#A69D8E',
+              500: '#7D7466',
+              600: '#5C5449',
+              700: '#423C34',
+              800: '#292520',
+              900: '#171512',
+            },
+            terracotta: {
+              500: '#9E5B40',
+              600: '#854931',
+            }
+          },
+          aspectRatio: {
+            '3/4': '3 / 4',
+            '4/5': '4 / 5',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Refined Utilities */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4CCC0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A69D8E;
+    }
+
+    body {
+      background-color: #FAF9F6;
+      color: #171512;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Subtle hover zoom for product images */
+    .product-card-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .product-card-img {
+      transform: scale(1.04);
+    }
+
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Size pill strikethrough for unavailable sizes */
+    .size-unavailable {
+      position: relative;
+      overflow: hidden;
+    }
+    .size-unavailable::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -10%;
+      width: 120%;
+      height: 1px;
+      background-color: #A69D8E;
+      transform: rotate(-28deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-stone-900 selection:text-stone-50">
+
+  <!-- TOAST NOTIFICATION SYSTEM (Replaces alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- CONFIRMATION MODAL (Replaces confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 transform transition-all">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirm-title" class="text-base font-semibold text-stone-900">Confirmar ação</h3>
+          <p id="confirm-message" class="text-sm text-stone-600 mt-1 leading-relaxed">Tem certeza que deseja continuar?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition">Cancelar</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-stone-900 text-white hover:bg-stone-800 transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STOREFRONT APPLICATION VIEW                                           -->
+  <!-- ===================================================================== -->
+  <div id="storefront-view" class="flex-1 flex flex-col">
+    
+    <!-- Top Announcement Bar -->
+    <div id="top-announcement-bar" class="bg-stone-900 text-stone-100 text-[11px] sm:text-xs tracking-widest uppercase py-2.5 px-4 text-center font-medium">
+      Curadoria Exclusiva de Calças • Atendimento Personalizado via WhatsApp
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="sticky top-0 z-40 bg-stone-50/90 backdrop-blur-md border-b border-stone-200/80 transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+        
+        <!-- Mobile Menu Button & Search Trigger -->
+        <div class="flex items-center gap-1 sm:gap-2 lg:w-1/3">
+          <button onclick="toggleMobileMenu(true)" aria-label="Abrir menu" class="lg:hidden p-2.5 -ml-2 text-stone-800 hover:bg-stone-200/50 rounded-full transition">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          
+          <!-- Desktop Navigation -->
+          <nav class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-[0.15em] font-medium text-stone-600">
+            <button onclick="navigateStore('home')" class="hover:text-stone-900 transition py-1">Início</button>
+            <button onclick="navigateStore('catalog')" class="hover:text-stone-900 transition py-1">Coleção</button>
+            <button onclick="filterByQuickTag('new')" class="hover:text-stone-900 transition py-1">Lançamentos</button>
+            <button onclick="filterByQuickTag('promo')" class="hover:text-terracotta-600 text-terracotta-500 transition py-1">Sale</button>
+          </nav>
+        </div>
+
+        <!-- Center Brand Logo -->
+        <div class="flex justify-center lg:w-1/3">
+          <button onclick="navigateStore('home')" class="text-center group focus:outline-none">
+            <span id="header-brand-name" class="font-editorial text-2xl sm:text-3xl tracking-[0.18em] font-semibold text-stone-900 uppercase block leading-none">
+              ATELIER VÉRTICE
+            </span>
+            <span id="header-brand-sub" class="text-[9px] tracking-[0.32em] text-stone-500 uppercase mt-1 block">
+              TROUSERS & TAILORING
+            </span>
+          </button>
+        </div>
+
+        <!-- Right Actions: Search, Admin, Cart -->
+        <div class="flex items-center justify-end gap-1 sm:gap-2 lg:w-1/3">
+          <button onclick="toggleSearchOverlay(true)" aria-label="Pesquisar" class="p-2.5 text-stone-800 hover:bg-stone-200/50 rounded-full transition">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <button onclick="openAdminPortal()" title="Área Administrativa" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-600 hover:text-stone-900 hover:bg-stone-200/50 transition">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Admin</span>
+          </button>
+
+          <button onclick="toggleCartDrawer(true)" aria-label="Abrir sacola" class="relative p-2.5 text-stone-800 hover:bg-stone-200/50 rounded-full transition">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="header-cart-badge" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-stone-900 text-white text-[10px] font-semibold flex items-center justify-center">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-drawer" class="fixed inset-0 z-50 hidden">
+      <div onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"></div>
+      <div class="relative w-[82%] max-w-xs bg-stone-50 h-full shadow-2xl flex flex-col justify-between p-6 z-10">
+        <div>
+          <div class="flex items-center justify-between pb-6 border-b border-stone-200">
+            <span class="font-editorial text-xl tracking-[0.15em] font-semibold uppercase">Menu</span>
+            <button onclick="toggleMobileMenu(false)" class="p-2 -mr-2 text-stone-600 hover:text-stone-900 rounded-full">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <nav class="mt-6 flex flex-col gap-1">
+            <button onclick="navigateStore('home'); toggleMobileMenu(false)" class="text-left py-3 px-2 text-base font-medium text-stone-900 hover:bg-stone-100 rounded-xl">Início</button>
+            <button onclick="navigateStore('catalog'); toggleMobileMenu(false)" class="text-left py-3 px-2 text-base font-medium text-stone-900 hover:bg-stone-100 rounded-xl">Todas as Calças</button>
+            <button onclick="filterByQuickTag('new'); toggleMobileMenu(false)" class="text-left py-3 px-2 text-base font-medium text-stone-900 hover:bg-stone-100 rounded-xl">Lançamentos</button>
+            <button onclick="filterByQuickTag('promo'); toggleMobileMenu(false)" class="text-left py-3 px-2 text-base font-medium text-terracotta-600 hover:bg-stone-100 rounded-xl">Promoções</button>
+            <div class="my-3 border-t border-stone-200"></div>
+            <p class="px-2 text-[11px] uppercase tracking-widest text-stone-400 font-semibold mb-1">Modelagens</p>
+            <div id="mobile-menu-categories" class="flex flex-col gap-1"></div>
+          </nav>
+        </div>
+        <div class="pt-4 border-t border-stone-200 flex flex-col gap-2">
+          <button onclick="toggleMobileMenu(false); openAdminPortal()" class="w-full py-3 px-4 rounded-xl bg-stone-200/70 text-stone-800 text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Painel Administrativo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Overlay Bar -->
+    <div id="search-overlay" class="fixed inset-x-0 top-0 z-50 bg-white border-b border-stone-200 shadow-lg hidden transform transition-all">
+      <div class="max-w-4xl mx-auto px-4 py-5 flex items-center gap-3">
+        <i data-lucide="search" class="w-5 h-5 text-stone-400 shrink-0"></i>
+        <input 
+          type="text" 
+          id="global-search-input" 
+          placeholder="Buscar por modelagem, tecido ou nome (ex: Wide Leg, Alfaiataria, Linho)..." 
+          class="w-full text-base sm:text-lg bg-transparent border-none focus:outline-none text-stone-900 placeholder-stone-400"
+          oninput="handleGlobalSearch(this.value)"
+        />
+        <button onclick="toggleSearchOverlay(false)" class="p-2 text-stone-500 hover:text-stone-900 rounded-full">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- STOREFRONT MAIN DYNAMIC CONTENT                                     -->
+    <!-- =================================================================== -->
+    <main id="storefront-main" class="flex-1">
+      
+      <!-- 1. HOME PAGE VIEW -->
+      <div id="view-home" class="space-y-14 sm:space-y-24 pb-20">
+        
+        <!-- Hero Banner -->
+        <section id="section-hero" class="relative w-full h-[78vh] sm:h-[85vh] min-h-[520px] max-h-[820px] overflow-hidden bg-stone-900">
+          <img 
+            id="hero-banner-img" 
+            src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1800&q=85" 
+            alt="Coleção Editorial Atelier Vértice" 
+            class="w-full h-full object-cover object-center opacity-85"
+            onerror="this.src='https://placehold.co/1600x900/292520/FAF9F6?text=ATELIER+VERTICE'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/25 to-transparent"></div>
+          
+          <div class="absolute inset-0 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-end pb-12 sm:pb-20">
+            <div class="max-w-xl text-stone-50 space-y-4 sm:space-y-5">
+              <span id="hero-eyebrow" class="inline-block text-[11px] sm:text-xs uppercase tracking-[0.28em] text-stone-200 font-medium">
+                NOVA COLEÇÃO • ESSENTIALS
+              </span>
+              <h1 id="hero-title" class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.06] tracking-tight">
+                A arquitetura do corte perfeito.
+              </h1>
+              <p id="hero-subtitle" class="text-sm sm:text-base text-stone-200/90 font-light leading-relaxed max-w-md">
+                Calças desenvolvidas com caimento fluido, tecidos nobres e modelagens pensadas para acompanhar todos os momentos do seu dia.
+              </p>
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button id="hero-cta-btn" onclick="navigateStore('catalog')" class="px-7 py-3.5 rounded-full bg-stone-50 text-stone-900 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-stone-200 transition shadow-sm">
+                  Conheça a coleção
+                </button>
+                <button onclick="filterByQuickTag('new')" class="px-6 py-3.5 rounded-full border border-stone-200/50 text-stone-50 text-xs uppercase tracking-[0.18em] font-medium hover:bg-white/10 backdrop-blur-xs transition">
+                  Ver Lançamentos
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trust & Value Strip -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-12 relative z-10">
+          <div class="bg-white rounded-2xl border border-stone-200/80 shadow-xs p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-stone-100 text-stone-800 flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider font-semibold text-stone-900">Peças Selecionadas</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Curadoria com tecidos premium e acabamento impecável.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-stone-100 text-stone-800 flex items-center justify-center shrink-0">
+                <i data-lucide="ruler" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider font-semibold text-stone-900">Modelagem Real</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Grade completa do 34 ao 46 com caimento testado.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-stone-100 text-stone-800 flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-xs uppercase tracking-wider font-semibold text-stone-900">Atendimento WhatsApp</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Consultoria de tamanho e envio rápido para você.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories Visual Grid -->
+        <section id="section-categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-end justify-between mb-6 sm:mb-8">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium">Navegue por estilo</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl text-stone-900 mt-1">Modelagens Icônicas</h2>
+            </div>
+            <button onclick="navigateStore('catalog')" class="text-xs uppercase tracking-widest font-semibold text-stone-700 hover:text-stone-900 flex items-center gap-1">
+              Ver tudo <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="home-categories-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section id="section-featured" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-end justify-between mb-6 sm:mb-10">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-stone-500 font-medium">Escolhas da Curadoria</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl text-stone-900 mt-1">Destaques da Coleção</h2>
+            </div>
+            <button onclick="navigateStore('catalog')" class="text-xs uppercase tracking-widest font-semibold text-stone-700 hover:text-stone-900 flex items-center gap-1">
+              Explorar catálogo <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="home-featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-10">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section id="section-new-arrivals" class="bg-stone-100/80 py-14 sm:py-20 border-y border-stone-200/70">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between mb-6 sm:mb-10">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-terracotta-600 font-semibold">Acabaram de chegar</span>
+                <h2 class="font-editorial text-3xl sm:text-4xl text-stone-900 mt-1">Novidades & Lançamentos</h2>
+              </div>
+              <button onclick="filterByQuickTag('new')" class="text-xs uppercase tracking-widest font-semibold text-stone-700 hover:text-stone-900 flex items-center gap-1">
+                Ver novidades <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div id="home-new-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-10">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 2. CATALOG PAGE VIEW -->
+      <div id="view-catalog" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-24">
+        
+        <!-- Catalog Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stone-200">
+          <div>
+            <nav class="text-xs text-stone-400 flex items-center gap-1.5 mb-2">
+              <button onclick="navigateStore('home')" class="hover:text-stone-800">Início</button>
+              <span>/</span>
+              <span class="text-stone-700 font-medium">Coleção de Calças</span>
+            </nav>
+            <h1 class="font-editorial text-3xl sm:text-5xl text-stone-900">Coleção Completa</h1>
+          </div>
+          <p id="catalog-count-label" class="text-xs sm:text-sm text-stone-500">Mostrando 0 peças</p>
+        </div>
+
+        <!-- Mobile & Desktop Filter Controls Bar -->
+        <div class="py-4 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/70">
+          
+          <!-- Category Quick Pills -->
+          <div id="catalog-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Filter Toggle & Sort Dropdown -->
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button onclick="toggleFilterPanel()" class="px-4 py-2 rounded-full border border-stone-300 bg-white text-xs font-medium text-stone-800 hover:border-stone-900 flex items-center gap-2 transition">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              <span>Filtros</span>
+              <span id="active-filters-badge" class="hidden w-4 h-4 rounded-full bg-stone-900 text-white text-[10px] flex items-center justify-center">0</span>
+            </button>
+
+            <select id="catalog-sort-select" onchange="applyCatalogFilters()" class="px-4 py-2 rounded-full border border-stone-300 bg-white text-xs font-medium text-stone-800 focus:outline-none focus:border-stone-900 cursor-pointer">
+              <option value="featured">Destaques</option>
+              <option value="newest">Lançamentos</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Collapsible Detailed Filter Panel -->
+        <div id="catalog-filter-panel" class="hidden bg-white rounded-2xl border border-stone-200 p-5 mt-4 shadow-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Filter by Name -->
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider font-semibold text-stone-500 mb-2">Buscar por nome</label>
+              <input type="text" id="filter-search-input" oninput="applyCatalogFilters()" placeholder="Ex: Alfaiataria, Wide..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+            </div>
+
+            <!-- Filter by Size -->
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider font-semibold text-stone-500 mb-2">Numeração disponível</label>
+              <div id="filter-sizes-list" class="flex flex-wrap gap-1.5">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Filter by Max Price -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-[11px] uppercase tracking-wider font-semibold text-stone-500">Preço máximo</label>
+                <span id="filter-price-display" class="text-xs font-semibold text-stone-900">Até R$ 1.000</span>
+              </div>
+              <input type="range" id="filter-price-range" min="100" max="1000" step="20" value="1000" oninput="updatePriceFilterLabel(this.value); applyCatalogFilters()" class="w-full accent-stone-900 cursor-pointer" />
+            </div>
+
+            <!-- Filter by Availability & Promo -->
+            <div class="flex flex-col justify-between">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider font-semibold text-stone-500 mb-2">Disponibilidade</label>
+                <label class="flex items-center gap-2 text-sm text-stone-700 cursor-pointer py-1">
+                  <input type="checkbox" id="filter-only-available" onchange="applyCatalogFilters()" class="rounded text-stone-900 focus:ring-0 accent-stone-900 w-4 h-4" />
+                  <span>Apenas em estoque</span>
+                </label>
+                <label class="flex items-center gap-2 text-sm text-stone-700 cursor-pointer py-1">
+                  <input type="checkbox" id="filter-only-promo" onchange="applyCatalogFilters()" class="rounded text-stone-900 focus:ring-0 accent-stone-900 w-4 h-4" />
+                  <span>Em promoção</span>
+                </label>
+              </div>
+              <button onclick="resetCatalogFilters()" class="text-xs text-stone-500 hover:text-stone-900 underline self-start mt-2">
+                Limpar todos os filtros
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Products Grid (2 columns on mobile, 3-4 on desktop) -->
+        <div id="catalog-products-grid" class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-11">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Catalog State -->
+        <div id="catalog-empty-state" class="hidden py-20 text-center max-w-md mx-auto">
+          <div class="w-14 h-14 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="search-x" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-editorial text-2xl text-stone-900">Nenhuma peça encontrada</h3>
+          <p class="text-sm text-stone-500 mt-1">Não encontramos calças com os filtros selecionados. Tente ajustar sua busca.</p>
+          <button onclick="resetCatalogFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-stone-900 text-white text-xs uppercase tracking-wider font-semibold">
+            Limpar filtros
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 3. INDIVIDUAL PRODUCT DETAIL VIEW -->
+      <div id="view-product-detail" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 pb-24">
+        
+        <!-- Breadcrumb -->
+        <nav class="text-xs text-stone-400 flex items-center gap-1.5 mb-6">
+          <button onclick="navigateStore('home')" class="hover:text-stone-800">Início</button>
+          <span>/</span>
+          <button onclick="navigateStore('catalog')" class="hover:text-stone-800">Coleção</button>
+          <span>/</span>
+          <span id="pdp-breadcrumb-name" class="text-stone-700 font-medium truncate">Calça</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          
+          <!-- Left: Photo Gallery -->
+          <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-3 sm:gap-4">
+            <!-- Thumbnails -->
+            <div id="pdp-thumbnails" class="flex sm:flex-col gap-2.5 overflow-x-auto no-scrollbar sm:w-20 shrink-0">
+              <!-- Rendered by JS -->
+            </div>
+            <!-- Main Image -->
+            <div class="relative flex-1 aspect-3/4 bg-stone-100 rounded-2xl overflow-hidden">
+              <img id="pdp-main-image" src="" alt="" class="w-full h-full object-cover object-center" />
+              <div id="pdp-badges" class="absolute top-3.5 left-3.5 flex flex-col gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Right: Product Info & Size Selector -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div class="space-y-6">
+              <div>
+                <span id="pdp-category" class="text-[11px] uppercase tracking-[0.2em] text-stone-500 font-medium">Categoria</span>
+                <h1 id="pdp-title" class="font-editorial text-3xl sm:text-4xl text-stone-900 mt-1 leading-tight">Nome da Calça</h1>
+                
+                <!-- Price Block -->
+                <div id="pdp-price-container" class="mt-3 flex items-baseline gap-3">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <div class="border-t border-stone-200 pt-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs uppercase tracking-wider font-semibold text-stone-900">Selecione a Numeração</span>
+                  <span id="pdp-stock-hint" class="text-xs text-stone-500">Escolha um tamanho</span>
+                </div>
+
+                <!-- Sizes Grid -->
+                <div id="pdp-sizes-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Add to Cart Button -->
+              <div class="pt-2 space-y-3">
+                <button id="pdp-add-btn" onclick="handleAddToCartFromPDP()" class="w-full py-4 px-6 rounded-full bg-stone-900 text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-stone-800 active:scale-[0.99] transition flex items-center justify-center gap-2.5 shadow-sm">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>Adicionar à Sacola</span>
+                </button>
+                <p id="pdp-availability-note" class="text-xs text-center text-stone-500"></p>
+              </div>
+
+              <!-- Full Description -->
+              <div class="border-t border-stone-200 pt-5 space-y-3">
+                <h3 class="text-xs uppercase tracking-wider font-semibold text-stone-900">Detalhes & Caimento</h3>
+                <p id="pdp-description" class="text-sm text-stone-600 leading-relaxed whitespace-pre-line">
+                  Descrição completa da peça.
+                </p>
+              </div>
+
+              <!-- Store Assurances -->
+              <div class="bg-stone-100/80 rounded-2xl p-4 space-y-2.5 text-xs text-stone-600">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-stone-800 shrink-0"></i>
+                  <span>Reserva confirmada diretamente pelo WhatsApp da loja.</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="refresh-cw" class="w-4 h-4 text-stone-800 shrink-0"></i>
+                  <span>Primeira troca facilitada em até 7 dias após o recebimento.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Related Products -->
+        <section class="mt-20 pt-12 border-t border-stone-200">
+          <h2 class="font-editorial text-2xl sm:text-3xl text-stone-900 mb-6">Você também pode gostar</h2>
+          <div id="pdp-related-grid" class="grid grid-cols-2 md:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Storefront Footer -->
+    <footer class="bg-stone-900 text-stone-300 pt-14 pb-10 border-t border-stone-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+          
+          <div class="md:col-span-5 space-y-4">
+            <span id="footer-brand-name" class="font-editorial text-2xl sm:text-3xl tracking-[0.18em] text-white uppercase block">
+              ATELIER VÉRTICE
+            </span>
+            <p id="footer-about-text" class="text-sm text-stone-400 leading-relaxed max-w-sm">
+              Especialistas em calças de corte impecável. Unimos alfaiataria contemporânea, tecidos nobres e conforto real para vestir mulheres exigentes.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold">Navegação</h4>
+            <ul class="space-y-2 text-sm text-stone-400">
+              <li><button onclick="navigateStore('home')" class="hover:text-white transition">Início</button></li>
+              <li><button onclick="navigateStore('catalog')" class="hover:text-white transition">Coleção Completa</button></li>
+              <li><button onclick="filterByQuickTag('new')" class="hover:text-white transition">Lançamentos</button></li>
+              <li><button onclick="filterByQuickTag('promo')" class="hover:text-white transition">Peças em Promoção</button></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 space-y-3">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold">Atendimento & Contato</h4>
+            <ul class="space-y-2.5 text-sm text-stone-400">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="phone" class="w-4 h-4 text-stone-400 shrink-0"></i>
+                <span id="footer-whatsapp-display">+55 (31) 93500-2261</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-stone-400 shrink-0"></i>
+                <span id="footer-address-display">Belo Horizonte — MG • Envio para todo o Brasil</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="clock" class="w-4 h-4 text-stone-400 shrink-0"></i>
+                <span id="footer-hours-display">Seg a Sáb • 09h às 19h</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+          <p id="footer-copyright">© 2026 ATELIER VÉRTICE. Todos os direitos reservados.</p>
+          <button onclick="openAdminPortal()" class="text-stone-500 hover:text-stone-300 flex items-center gap-1.5 transition">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Acesso Restrito — Administração</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Discrete WhatsApp Button -->
+    <a 
+      id="floating-whatsapp-btn"
+      href="https://wa.me/5531935002261?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
+      target="_blank" 
+      rel="noopener noreferrer"
+      aria-label="Atendimento via WhatsApp"
+      class="fixed bottom-5 right-5 z-30 w-13 h-13 p-3.5 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 active:scale-95 transition flex items-center justify-center"
+    >
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.79 23.479l4.616-1.456A11.936 11.936 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-2.16 0-4.167-.698-5.8-1.883l-3.226 1.018 1.045-3.132A9.776 9.776 0 012.182 12C2.182 6.586 6.586 2.182 12 2.182S21.818 6.586 21.818 12 17.414 21.818 12 21.818z"/></svg>
+    </a>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING CART & WHATSAPP CHECKOUT DRAWER                   -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-stone-900/45 backdrop-blur-xs transition-opacity"></div>
+    
+    <div class="fixed inset-y-0 right-0 w-full sm:w-[460px] bg-stone-50 shadow-2xl flex flex-col z-10">
+      
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-white border-b border-stone-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <button id="cart-back-btn" onclick="setCartStep('bag')" class="hidden p-1.5 -ml-1.5 text-stone-600 hover:text-stone-900 rounded-full">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <h2 id="cart-drawer-title" class="font-editorial text-2xl text-stone-900">Sua Sacola</h2>
+          <span id="cart-drawer-count" class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-medium">0 itens</span>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="p-2 -mr-2 text-stone-500 hover:text-stone-900 rounded-full">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- STEP 1: BAG ITEMS LIST -->
+      <div id="cart-step-bag" class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Stock Warning Banner if an item became unavailable -->
+        <div id="cart-stock-alert" class="hidden bg-red-50 border-b border-red-200 px-5 py-3 text-xs text-red-700 flex items-start gap-2.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <div>
+            <p class="font-semibold">Atenção à disponibilidade</p>
+            <p class="mt-0.5">Um ou mais itens da sua sacola tiveram alteração de estoque. Remova ou ajuste os itens sinalizados para continuar.</p>
+          </div>
+        </div>
+
+        <!-- Scrollable Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty Cart State -->
+        <div id="cart-empty-state" class="hidden flex-1 flex flex-col items-center justify-center p-8 text-center">
+          <div class="w-16 h-16 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mb-4">
+            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-editorial text-2xl text-stone-900">Sua sacola está vazia</h3>
+          <p class="text-sm text-stone-500 mt-1 max-w-xs">Explore nossa coleção de calças e encontre o corte ideal para você.</p>
+          <button onclick="toggleCartDrawer(false); navigateStore('catalog')" class="mt-6 px-7 py-3 rounded-full bg-stone-900 text-white text-xs uppercase tracking-widest font-semibold">
+            Conhecer coleção
+          </button>
+        </div>
+
+        <!-- Bag Footer -->
+        <div id="cart-bag-footer" class="p-5 bg-white border-t border-stone-200 space-y-4">
+          <div class="flex items-center justify-between text-xs text-stone-500">
+            <button onclick="clearEntireCart()" class="hover:text-red-600 underline transition">Limpar sacola</button>
+            <button onclick="toggleCartDrawer(false)" class="hover:text-stone-900 underline transition">Continuar comprando</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+            <span class="text-sm font-medium text-stone-600">Subtotal</span>
+            <span id="cart-subtotal-value" class="text-xl font-semibold text-stone-900">R$ 0,00</span>
+          </div>
+
+          <button id="cart-proceed-btn" onclick="proceedToCheckoutForm()" class="w-full py-4 px-6 rounded-full bg-stone-900 text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-stone-800 transition flex items-center justify-center gap-2">
+            <span>Finalizar Pedido</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: CUSTOMER CHECKOUT FORM -->
+      <div id="cart-step-checkout" class="hidden flex-1 flex flex-col overflow-hidden">
+        <form id="whatsapp-checkout-form" onsubmit="submitWhatsAppOrder(event)" class="flex-1 overflow-y-auto p-5 space-y-4">
+          
+          <div class="bg-stone-100 rounded-xl p-3.5 text-xs text-stone-600 leading-relaxed">
+            Preencha seus dados abaixo. Ao clicar em <strong>Fazer pedido</strong>, geraremos o resumo completo e abriremos o WhatsApp oficial da loja para confirmação.
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Nome completo *</label>
+            <input type="text" id="chk-name" required placeholder="Ex: Mariana Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Telefone / WhatsApp *</label>
+            <input type="tel" id="chk-phone" required placeholder="(31) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Forma de entrega *</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="chk-delivery" value="Entrega" checked onchange="toggleAddressRequirement()" class="peer sr-only" />
+                <div class="py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-center text-xs font-medium text-stone-700 peer-checked:border-stone-900 peer-checked:bg-stone-900 peer-checked:text-white transition">
+                  Entrega no endereço
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="chk-delivery" value="Retirada" onchange="toggleAddressRequirement()" class="peer sr-only" />
+                <div class="py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-center text-xs font-medium text-stone-700 peer-checked:border-stone-900 peer-checked:bg-stone-900 peer-checked:text-white transition">
+                  Retirada na loja
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Cidade *</label>
+              <input type="text" id="chk-city" required placeholder="Ex: Belo Horizonte" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Bairro *</label>
+              <input type="text" id="chk-neighborhood" required placeholder="Ex: Savassi" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+            </div>
+          </div>
+
+          <div id="chk-address-wrapper">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Endereço completo <span id="chk-address-req-star">*</span></label>
+            <input type="text" id="chk-address" required placeholder="Rua, número, complemento e CEP" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Observações adicionais (opcional)</label>
+            <textarea id="chk-notes" rows="2" placeholder="Ex: Preferência de horário para entrega, dúvida sobre barra..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900"></textarea>
+          </div>
+
+          <!-- Compact Order Summary -->
+          <div class="bg-white rounded-xl border border-stone-200 p-4 space-y-2">
+            <p class="text-xs uppercase tracking-wider font-semibold text-stone-500">Resumo do Pedido</p>
+            <div id="chk-mini-summary" class="space-y-1.5 text-xs text-stone-700"></div>
+            <div class="pt-2 border-t border-stone-100 flex justify-between items-center font-semibold text-stone-900 text-sm">
+              <span>Total</span>
+              <span id="chk-total-display">R$ 0,00</span>
+            </div>
+          </div>
+
+          <div class="pt-2 pb-4">
+            <button type="submit" class="w-full py-4 px-6 rounded-full bg-[#1E8E3E] hover:bg-[#187733] text-white text-xs uppercase tracking-[0.16em] font-semibold transition flex items-center justify-center gap-2 shadow-md">
+              <span>Fazer pedido</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 3: POST-WHATSAPP REDIRECT CONFIRMATION SCREEN -->
+      <div id="cart-step-handoff" class="hidden flex-1 overflow-y-auto p-6 flex flex-col justify-between">
+        <div class="space-y-5 my-auto text-center">
+          <div class="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
+            <i data-lucide="message-square-warning" class="w-8 h-8"></i>
+          </div>
+
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold uppercase tracking-wider">
+              Quase lá — Ação necessária
+            </span>
+            <h3 class="font-editorial text-3xl text-stone-900">Envie a mensagem no WhatsApp</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Seu pedido <strong id="handoff-order-code">#0000</strong> foi registrado como <strong>Aguardando confirmação</strong>. Para concluir, basta clicar em <strong>Enviar</strong> na conversa do WhatsApp que abrimos para você.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 text-left space-y-2 text-xs text-stone-600">
+            <p class="font-semibold text-stone-900">Importante:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>Sua sacola foi mantida caso precise reabrir o WhatsApp.</li>
+              <li>A reserva definitiva das peças ocorre após nossa confirmação no atendimento.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <a id="handoff-reopen-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 shadow-sm">
+              <span>Abrir WhatsApp novamente</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+
+            <button onclick="copyWhatsAppMessageFallback()" class="w-full py-3 px-5 rounded-full border border-stone-300 bg-white text-stone-800 text-xs font-medium hover:bg-stone-100 flex items-center justify-center gap-2">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar mensagem do pedido</span>
+            </button>
+
+            <button onclick="acknowledgeHandoffAndClear()" class="w-full py-2.5 text-xs text-stone-500 hover:text-stone-900 underline">
+              Já enviei a mensagem no WhatsApp (Limpar sacola)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN LOGIN MODAL                                                     -->
+  <!-- ===================================================================== -->
+  <div id="admin-login-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-stone-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-stone-200 relative">
+      <button onclick="closeAdminLogin()" class="absolute top-5 right-5 p-2 text-stone-400 hover:text-stone-900 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-stone-900 text-white flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <h2 class="font-editorial text-3xl text-stone-900">Painel Administrativo</h2>
+        <p class="text-xs text-stone-500 mt-1">Acesso restrito à gestão da loja</p>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Usuário / E-mail</label>
+          <input type="text" id="admin-login-user" required value="admin" placeholder="admin" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Senha de acesso</label>
+          <input type="password" id="admin-login-pass" required value="vertice2026" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+        </div>
+        <div class="bg-stone-100 rounded-xl p-3 text-[11px] text-stone-600 flex items-center justify-between">
+          <span>Credenciais padrão: <strong>admin</strong> / <strong>vertice2026</strong></span>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-stone-900 text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-stone-800 transition">
+          Entrar no Painel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN PANEL APPLICATION VIEW                                          -->
+  <!-- ===================================================================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-stone-100 flex flex-col lg:flex-row">
+    
+    <!-- Admin Mobile Top Header -->
+    <header class="lg:hidden bg-stone-900 text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleAdminMobileSidebar(true)" class="p-1.5 -ml-1.5 text-stone-200 hover:text-white">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        <span class="font-editorial text-xl tracking-widest uppercase">Gestão Vértice</span>
+      </div>
+      <button onclick="exitAdminToStore()" class="px-3 py-1.5 rounded-full bg-stone-800 text-xs text-stone-200 flex items-center gap-1.5">
+        <i data-lucide="store" class="w-3.5 h-3.5"></i>
+        <span>Ver Loja</span>
+      </button>
+    </header>
+
+    <!-- Admin Sidebar (Desktop Fixed + Mobile Drawer) -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-stone-900 text-stone-300 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 shrink-0">
+      <div>
+        <div class="p-6 border-b border-stone-800 flex items-center justify-between">
+          <div>
+            <span class="font-editorial text-xl tracking-[0.16em] text-white uppercase block">ATELIER VÉRTICE</span>
+            <span class="text-[10px] uppercase tracking-widest text-stone-400">Painel de Controle</span>
+          </div>
+          <button onclick="toggleAdminMobileSidebar(false)" class="lg:hidden p-1.5 text-stone-400 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="p-4 space-y-1.5">
+          <button onclick="switchAdminTab('dashboard')" data-admin-nav="dashboard" class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Dashboard</span>
+          </button>
+          <button onclick="switchAdminTab('products')" data-admin-nav="products" class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+            <i data-lucide="tag" class="w-4 h-4"></i>
+            <span>Produtos & Estoque</span>
+          </button>
+          <button onclick="switchAdminTab('orders')" data-admin-nav="orders" class="admin-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition">
+            <div class="flex items-center gap-3">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>Pedidos</span>
+            </div>
+            <span id="admin-pending-orders-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold">0</span>
+          </button>
+          <button onclick="switchAdminTab('promotions')" data-admin-nav="promotions" class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+            <i data-lucide="percent" class="w-4 h-4"></i>
+            <span>Promoções</span>
+          </button>
+          <button onclick="switchAdminTab('storefront')" data-admin-nav="storefront" class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+            <i data-lucide="layout-template" class="w-4 h-4"></i>
+            <span>Editar Vitrine</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-stone-800 space-y-2">
+        <button onclick="exitAdminToStore()" class="w-full py-2.5 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-medium flex items-center justify-center gap-2 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span>Abrir Vitrine da Loja</span>
+        </button>
+        <button onclick="logoutAdmin()" class="w-full py-2 px-4 rounded-xl text-stone-400 hover:text-red-400 text-xs flex items-center justify-center gap-2 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Sair do Painel</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Admin Mobile Backdrop -->
+    <div id="admin-sidebar-backdrop" onclick="toggleAdminMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Admin Main Workspace -->
+    <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 overflow-x-hidden">
+      
+      <!-- TAB 1: DASHBOARD -->
+      <section id="admin-tab-dashboard" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-editorial text-3xl text-stone-900">Visão Geral da Loja</h1>
+            <p class="text-xs sm:text-sm text-stone-500">Acompanhe estoque, catálogo e pedidos recebidos pelo WhatsApp.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="openProductEditorModal(null)" class="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 flex items-center gap-2 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Nova Calça</span>
+            </button>
+            <button onclick="switchAdminTab('orders')" class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-800 text-xs font-semibold hover:bg-stone-50 flex items-center gap-2 transition">
+              <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+              <span>Ver Pedidos</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
+            <div class="flex items-center justify-between text-stone-400 mb-2">
+              <span class="text-xs font-medium text-stone-500">Total de Modelos</span>
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <p id="kpi-total-products" class="text-2xl sm:text-3xl font-bold text-stone-900">0</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
+            <div class="flex items-center justify-between text-emerald-600 mb-2">
+              <span class="text-xs font-medium text-stone-500">Ativos na Vitrine</span>
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+            </div>
+            <p id="kpi-active-products" class="text-2xl sm:text-3xl font-bold text-stone-900">0</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
+            <div class="flex items-center justify-between text-red-500 mb-2">
+              <span class="text-xs font-medium text-stone-500">Indisponíveis / Esgotados</span>
+              <i data-lucide="ban" class="w-4 h-4"></i>
+            </div>
+            <p id="kpi-unavailable-products" class="text-2xl sm:text-3xl font-bold text-stone-900">0</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
+            <div class="flex items-center justify-between text-amber-600 mb-2">
+              <span class="text-xs font-medium text-stone-500">Pedidos Registrados</span>
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            </div>
+            <p id="kpi-total-orders" class="text-2xl sm:text-3xl font-bold text-stone-900">0</p>
+          </div>
+        </div>
+
+        <!-- Low Stock Alerts & Most Viewed/Ordered -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-stone-200/80 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-semibold text-stone-900 flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+                <span>Alerta de Estoque Baixo ou Esgotado</span>
+              </h3>
+              <span class="text-xs text-stone-400">≤ 2 unidades</span>
+            </div>
+            <div id="dashboard-low-stock-list" class="space-y-2.5 max-h-72 overflow-y-auto">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200/80 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-semibold text-stone-900 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-4 h-4 text-stone-700"></i>
+                <span>Peças Mais Procuradas</span>
+              </h3>
+              <span class="text-xs text-stone-400">Interações & Pedidos</span>
+            </div>
+            <div id="dashboard-popular-list" class="space-y-2.5 max-h-72 overflow-y-auto">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRODUCTS & INDIVIDUAL SIZE STOCK CONTROL -->
+      <section id="admin-tab-products" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-editorial text-3xl text-stone-900">Produtos & Numerações</h1>
+            <p class="text-xs sm:text-sm text-stone-500">Controle individual de estoque, bloqueio por tamanho e status na vitrine.</p>
+          </div>
+          <button onclick="openProductEditorModal(null)" class="px-5 py-3 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 flex items-center justify-center gap-2 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Cadastrar Nova Calça</span>
+          </button>
+        </div>
+
+        <!-- Admin Product Search & Filter -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200/80 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="admin-product-search" oninput="renderAdminProductsList()" placeholder="Buscar produto por nome ou categoria..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+          <select id="admin-product-status-filter" onchange="renderAdminProductsList()" class="px-4 py-2 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none">
+            <option value="all">Todos os status</option>
+            <option value="active">Somente Ativos</option>
+            <option value="inactive">Somente Desativados</option>
+          </select>
+        </div>
+
+        <!-- Products Management Cards (Great for both Mobile and Desktop) -->
+        <div id="admin-products-list" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 3: ORDERS MANAGEMENT -->
+      <section id="admin-tab-orders" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-editorial text-3xl text-stone-900">Pedidos via WhatsApp</h1>
+            <p class="text-xs sm:text-sm text-stone-500">Ao confirmar um pedido, o estoque das numerações é atualizado automaticamente.</p>
+          </div>
+          <select id="admin-order-status-filter" onchange="renderAdminOrdersList()" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-800">
+            <option value="all">Todos os status</option>
+            <option value="Aguardando confirmação">Aguardando confirmação</option>
+            <option value="Pedido confirmado">Pedido confirmado</option>
+            <option value="Em separação">Em separação</option>
+            <option value="Enviado">Enviado</option>
+            <option value="Concluído">Concluído</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+
+        <div id="admin-orders-list" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 4: PROMOTIONS MANAGEMENT -->
+      <section id="admin-tab-promotions" class="hidden space-y-6">
+        <div>
+          <h1 class="font-editorial text-3xl text-stone-900">Gestão de Promoções</h1>
+          <p class="text-xs sm:text-sm text-stone-500">Ative preços promocionais e etiquetas de desconto rapidamente.</p>
+        </div>
+        <div id="admin-promotions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- TAB 5: STOREFRONT CUSTOMIZATION -->
+      <section id="admin-tab-storefront" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-editorial text-3xl text-stone-900">Personalizar Vitrine</h1>
+            <p class="text-xs sm:text-sm text-stone-500">Edite banner principal, textos, seções visíveis e dados de contato sem código.</p>
+          </div>
+          <button onclick="saveStorefrontSettings()" class="px-6 py-3 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 flex items-center justify-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Salvar Alterações</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Brand & Banner Settings -->
+          <div class="bg-white p-6 rounded-2xl border border-stone-200/80 space-y-4">
+            <h3 class="text-sm font-semibold text-stone-900 border-b border-stone-100 pb-3">Identidade & Banner Principal</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Nome da Loja (Logotipo)</label>
+                <input type="text" id="set-brand-name" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Subtítulo do Logotipo</label>
+                <input type="text" id="set-brand-sub" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Faixa Superior de Aviso</label>
+              <input type="text" id="set-top-bar" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Título Principal do Banner</label>
+              <input type="text" id="set-hero-title" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Subtítulo do Banner</label>
+              <textarea id="set-hero-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Texto do Botão Principal</label>
+                <input type="text" id="set-hero-cta" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Etiqueta Superior do Banner</label>
+                <input type="text" id="set-hero-eyebrow" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Imagem do Banner (URL ou Upload)</label>
+              <div class="flex gap-2">
+                <input type="text" id="set-hero-img" placeholder="https://..." class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                <label class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold cursor-pointer flex items-center gap-1.5 shrink-0">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Enviar Foto</span>
+                  <input type="file" accept="image/*" onchange="handleBannerImageUpload(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sections Visibility & Contact Info -->
+          <div class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-stone-200/80 space-y-3">
+              <h3 class="text-sm font-semibold text-stone-900 border-b border-stone-100 pb-3">Seções da Página Inicial</h3>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <span class="text-sm text-stone-700">Exibir Banner Principal</span>
+                <input type="checkbox" id="set-show-hero" class="w-4 h-4 accent-stone-900" />
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <span class="text-sm text-stone-700">Exibir Grade de Modelagens (Categorias)</span>
+                <input type="checkbox" id="set-show-categories" class="w-4 h-4 accent-stone-900" />
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <span class="text-sm text-stone-700">Exibir Produtos em Destaque</span>
+                <input type="checkbox" id="set-show-featured" class="w-4 h-4 accent-stone-900" />
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <span class="text-sm text-stone-700">Exibir Novidades & Lançamentos</span>
+                <input type="checkbox" id="set-show-new" class="w-4 h-4 accent-stone-900" />
+              </label>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-stone-200/80 space-y-4">
+              <h3 class="text-sm font-semibold text-stone-900 border-b border-stone-100 pb-3">Contato & Rodapé</h3>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Texto Institucional do Rodapé</label>
+                <textarea id="set-footer-about" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp Exibição</label>
+                  <input type="text" id="set-footer-wa" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Horário de Atendimento</label>
+                  <input type="text" id="set-footer-hours" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Localização / Envio</label>
+                <input type="text" id="set-footer-address" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN PRODUCT CREATE / EDIT MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="product-editor-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden">
+      
+      <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+        <h2 id="editor-modal-title" class="font-editorial text-2xl text-stone-900">Cadastrar Nova Calça</h2>
+        <button onclick="closeProductEditorModal()" class="p-2 -mr-2 text-stone-500 hover:text-stone-900 rounded-full">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="product-editor-form" onsubmit="saveProductFromEditor(event)" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <input type="hidden" id="edit-prod-id" />
+
+        <!-- Basic Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Nome da Calça *</label>
+            <input type="text" id="edit-prod-name" required placeholder="Ex: Calça Wide Leg Alfaiataria Linho" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Categoria / Modelagem *</label>
+            <input type="text" id="edit-prod-category" list="category-suggestions" required placeholder="Ex: Alfaiataria, Wide Leg, Jeans..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+            <datalist id="category-suggestions">
+              <option value="Alfaiataria">
+              <option value="Wide Leg">
+              <option value="Jeans Premium">
+              <option value="Linho & Naturais">
+              <option value="Cargo & Utilitária">
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Ordem na Vitrine (menor aparece primeiro)</label>
+            <input type="number" id="edit-prod-order" value="10" min="1" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Preço Original (R$) *</label>
+            <input type="number" id="edit-prod-price" step="0.01" min="1" required placeholder="289.90" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Preço Promocional (R$) — Opcional</label>
+            <input type="number" id="edit-prod-promo-price" step="0.01" min="0" placeholder="Deixe vazio se não houver" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Descrição Completa & Tecido *</label>
+            <textarea id="edit-prod-desc" rows="3" required placeholder="Descreva composição do tecido, cintura, modelagem e diferenciais..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-stone-900"></textarea>
+          </div>
+        </div>
+
+        <!-- Status Flags -->
+        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <label class="flex items-center gap-2 text-xs font-medium text-stone-800 cursor-pointer">
+            <input type="checkbox" id="edit-prod-active" checked class="w-4 h-4 accent-stone-900" />
+            <span>Produto Ativo</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-medium text-stone-800 cursor-pointer">
+            <input type="checkbox" id="edit-prod-featured" class="w-4 h-4 accent-stone-900" />
+            <span>Destaque Home</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-medium text-stone-800 cursor-pointer">
+            <input type="checkbox" id="edit-prod-new" class="w-4 h-4 accent-stone-900" />
+            <span>Lançamento</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-medium text-stone-800 cursor-pointer">
+            <input type="checkbox" id="edit-prod-promo" class="w-4 h-4 accent-stone-900" />
+            <span>Em Promoção</span>
+          </label>
+        </div>
+
+        <!-- Photos Upload & URL Manager -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-stone-700">Fotos do Produto (Mínimo 1 foto) *</label>
+            <label class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-medium cursor-pointer hover:bg-stone-800 flex items-center gap-1.5">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+              <span>Upload de Fotos</span>
+              <input type="file" accept="image/*" multiple onchange="handleProductPhotosUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" id="edit-prod-img-url-input" placeholder="Ou cole a URL de uma imagem e clique em Adicionar" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+            <button type="button" onclick="addProductImageUrl()" class="px-3.5 py-2 rounded-xl bg-stone-200 text-stone-800 text-xs font-semibold hover:bg-stone-300">Adicionar URL</button>
+          </div>
+
+          <div id="edit-prod-images-preview" class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Individual Size & Stock Control -->
+        <div class="space-y-3 border-t border-stone-200 pt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs uppercase tracking-wider font-bold text-stone-900">Grade de Numerações & Estoque Individual</h3>
+              <p class="text-[11px] text-stone-500">Defina estoque e bloqueio independente para cada tamanho.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="new-size-label-input" placeholder="Tam (ex: 46)" class="w-24 px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs" />
+              <button type="button" onclick="addSizeRowToEditor()" class="px-3 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-900 text-xs font-semibold">
+                + Numeração
+              </button>
+            </div>
+          </div>
+
+          <div class="border border-stone-200 rounded-2xl overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-stone-100 text-stone-600 font-semibold border-b border-stone-200">
+                <tr>
+                  <th class="py-2.5 px-3">Numeração</th>
+                  <th class="py-2.5 px-3">Estoque (Qtd)</th>
+                  <th class="py-2.5 px-3">Bloqueio Manual</th>
+                  <th class="py-2.5 px-3">Status Vitrine</th>
+                  <th class="py-2.5 px-3 text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="editor-sizes-tbody" class="divide-y divide-stone-100">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeProductEditorModal()" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-stone-600 hover:bg-stone-100">Cancelar</button>
+          <button type="submit" class="px-7 py-3 rounded-xl bg-stone-900 text-white text-xs uppercase tracking-wider font-semibold hover:bg-stone-800">
+            Salvar Produto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATABASE, STATE & BUSINESS LOGIC                          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PERSISTENT DATABASE LAYER (IndexedDB + LocalStorage Sync)
+     * Ensures real binary image storage, product persistence, individual size
+     * inventory, orders persistence, and real-time validation.
+     * =========================================================================
+     */
+    const DB_NAME = 'AtelierVerticeEcommerceDB';
+    const DB_VERSION = 1;
+    const STORE_WHATSAPP_NUMBER = '5531935002261';
+
+    let dbInstance = null;
+
+    // Global Application State
+    let appState = {
+      products: [],
+      orders: [],
+      settings: null,
+      cart: [], // [{ productId, size, qty }]
+      isAdminAuthenticated: sessionStorage.getItem('av_admin_auth') === 'true',
+      currentStoreView: 'home',
+      selectedProductId: null,
+      selectedPDPSize: null,
+      lastGeneratedOrder: null,
+      filters: {
+        category: 'Todas',
+        search: '',
+        size: 'Todos',
+        maxPrice: 1000,
+        onlyAvailable: false,
+        onlyPromo: false,
+        sort: 'featured'
+      }
+    };
+
+    // Initial Seed Data (Editorial Trousers Collection)
+    const DEFAULT_SETTINGS = {
+      id: 'main_settings',
+      brandName: 'ATELIER VÉRTICE',
+      brandSub: 'TROUSERS & TAILORING',
+      topBarText: 'Curadoria Exclusiva de Calças • Atendimento Personalizado via WhatsApp',
+      heroEyebrow: 'NOVA COLEÇÃO • ESSENTIALS',
+      heroTitle: 'A arquitetura do corte perfeito.',
+      heroSubtitle: 'Calças desenvolvidas com caimento fluido, tecidos nobres e modelagens pensadas para acompanhar todos os momentos do seu dia.',
+      heroCtaText: 'Conheça a coleção',
+      heroImage: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1800&q=85',
+      showHero: true,
+      showCategories: true,
+      showFeatured: true,
+      showNewArrivals: true,
+      footerAbout: 'Especialistas em calças de corte impecável. Unimos alfaiataria contemporânea, tecidos nobres e conforto real para vestir mulheres exigentes.',
+      footerWhatsapp: '+55 (31) 93500-2261',
+      footerAddress: 'Belo Horizonte — MG • Envio para todo o Brasil',
+      footerHours: 'Seg a Sáb • 09h às 19h'
+    };
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'prod-wide-leg-milano',
+        name: 'Calça Wide Leg Alfaiataria Milano',
+        category: 'Alfaiataria',
+        price: 349.90,
+        promoPrice: 289.90,
+        isPromo: true,
+        isNew: true,
+        isFeatured: true,
+        isActive: true,
+        sortOrder: 1,
+        viewsCount: 48,
+        createdAt: '2026-12-10T10:00:00Z',
+        description: 'Modelagem wide leg de cintura alta com pregas frontais estruturadas e caimento impecável. Confeccionada em crepe de alfaiataria encorpado que não amassa com facilidade. Possui bolsos faca laterais e fechamento oculto.',
+        images: [
+          'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85'
+        ],
+        sizes: [
+          { size: '36', stock: 5, blocked: false },
+          { size: '38', stock: 8, blocked: false },
+          { size: '40', stock: 0, blocked: false },
+          { size: '42', stock: 4, blocked: false },
+          { size: '44', stock: 2, blocked: false }
+        ]
+      },
+      {
+        id: 'prod-jeans-raw-selvedge',
+        name: 'Calça Wide Leg Jeans Cru Vintage',
+        category: 'Jeans Premium',
+        price: 319.90,
+        promoPrice: null,
+        isPromo: false,
+        isNew: true,
+        isFeatured: true,
+        isActive: true,
+        sortOrder: 2,
+        viewsCount: 39,
+        createdAt: '2026-12-12T14:30:00Z',
+        description: 'Denim 100% algodão de gramatura encorpada em tonalidade off-white/cru natural. Corte reto amplo que alonga a silhueta, com pespontos contrastantes em tom terracota sutil.',
+        images: [
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=900&q=85'
+        ],
+        sizes: [
+          { size: '36', stock: 3, blocked: false },
+          { size: '38', stock: 6, blocked: false },
+          { size: '40', stock: 5, blocked: false },
+          { size: '42', stock: 2, blocked: false },
+          { size: '44', stock: 0, blocked: true }
+        ]
+      },
+      {
+        id: 'prod-linho-puro-areia',
+        name: 'Calça Reta Linho Puro Areia',
+        category: 'Linho & Naturais',
+        price: 379.00,
+        promoPrice: null,
+        isPromo: false,
+        isNew: true,
+        isFeatured: true,
+        isActive: true,
+        sortOrder: 3,
+        viewsCount: 31,
+        createdAt: '2026-12-14T09:15:00Z',
+        description: 'Elegância natural em mistura nobre de linho e viscose com toque macio. Cintura média com cós anatômico e forro interno leve para zero transparência.',
+        images: [
+          'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85'
+        ],
+        sizes: [
+          { size: '36', stock: 4, blocked: false },
+          { size: '38', stock: 4, blocked: false },
+          { size: '40', stock: 3, blocked: false },
+          { size: '42', stock: 1, blocked: false },
+          { size: '44', stock: 0, blocked: false }
+        ]
+      },
+      {
+        id: 'prod-pantalona-noir',
+        name: 'Calça Pantalona Fluida Noir',
+        category: 'Alfaiataria',
+        price: 339.90,
+        promoPrice: 269.90,
+        isPromo: true,
+        isNew: false,
+        isFeatured: true,
+        isActive: true,
+        sortOrder: 4,
+        viewsCount: 62,
+        createdAt: '2026-11-20T11:00:00Z',
+        description: 'Pantalona clássica preta com movimento fluido e cintura alta marcada. Uma peça-chave atemporal que transita do ambiente corporativo a eventos noturnos com sofisticação.',
+        images: [
+          'https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85'
+        ],
+        sizes: [
+          { size: '36', stock: 7, blocked: false },
+          { size: '38', stock: 9, blocked: false },
+          { size: '40', stock: 6, blocked: false },
+          { size: '42', stock: 4, blocked: false },
+          { size: '44', stock: 3, blocked: false }
+        ]
+      },
+      {
+        id: 'prod-cargo-sartorial',
+        name: 'Calça Cargo Sartorial Oliva',
+        category: 'Cargo & Utilitária',
+        price: 359.00,
+        promoPrice: null,
+        isPromo: false,
+        isNew: true,
+        isFeatured: false,
+        isActive: true,
+        sortOrder: 5,
+        viewsCount: 25,
+        createdAt: '2026-12-13T16:40:00Z',
+        description: 'Releitura sofisticada da modelagem utilitária em sarja acetinada de algodão egípcio. Bolsos laterais discretos e ajuste sutil na barra.',
+        images: [
+          'https://images.unsplash.com/photo-1551854838-212c50b4c184?auto=format&fit=crop&w=900&q=85'
+        ],
+        sizes: [
+          { size: '36', stock: 2, blocked: false },
+          { size: '38', stock: 5, blocked: false },
+          { size: '40', stock: 4, blocked: false },
+          { size: '42', stock: 2, blocked: false }
+        ]
+      },
+      {
+        id: 'prod-jeans-indigo-classic',
+        name: 'Calça Reta Denim Índigo Profundo',
+        category: 'Jeans Premium',
+        price: 299.90,
+        promoPrice: 239.90,
+        isPromo: true,
+        isNew: false,
+        isFeatured: false,
+        isActive: true,
+        sortOrder: 6,
+        viewsCount: 34,
+        createdAt: '2026-11-15T08:00:00Z',
+        description: 'Jeans clássico em lavagem índigo escura sem puídos, ideal para composições elegantes. Cintura alta com ótimo poder de sustentação e conforto.',
+        images: [
+          'https://images.unsplash.com/photo-1582418702059-97ebafb35d09?auto=format&fit=crop&w=900&q=85'
+        ],
+        sizes: [
+          { size: '36', stock: 4, blocked: false },
+          { size: '38', stock: 0, blocked: false },
+          { size: '40', stock: 5, blocked: false },
+          { size: '42', stock: 3, blocked: false },
+          { size: '44', stock: 2, blocked: false }
+        ]
+      }
+    ];
+
+    // Open IndexedDB
+    function initDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains('products')) {
+            db.createObjectStore('products', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('orders')) {
+            db.createObjectStore('orders', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('settings')) {
+            db.createObjectStore('settings', { keyPath: 'id' });
+          }
+        };
+
+        request.onsuccess = async (event) => {
+          dbInstance = event.target.result;
+          await seedDatabaseIfEmpty();
+          await loadAllFromDatabase();
+          resolve();
+        };
+
+        request.onerror = (event) => {
+          console.error('IndexedDB error:', event.target.error);
+          reject(event.target.error);
+        };
+      });
+    }
+
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbPut(storeName, item) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.put(item);
+        req.onsuccess = () => resolve(item);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbDelete(storeName, id) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function seedDatabaseIfEmpty() {
+      const existingProducts = await dbGetAll('products');
+      if (existingProducts.length === 0) {
+        for (const prod of INITIAL_PRODUCTS) {
+          await dbPut('products', prod);
+        }
+      }
+      const existingSettings = await dbGetAll('settings');
+      if (existingSettings.length === 0) {
+        await dbPut('settings', DEFAULT_SETTINGS);
+      }
+    }
+
+    async function loadAllFromDatabase() {
+      const [products, orders, settingsArr] = await Promise.all([
+        dbGetAll('products'),
+        dbGetAll('orders'),
+        dbGetAll('settings')
+      ]);
+
+      appState.products = products.sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+      appState.orders = orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      appState.settings = settingsArr[0] || DEFAULT_SETTINGS;
+
+      // Load persistent cart from localStorage
+      try {
+        const savedCart = JSON.parse(localStorage.getItem('av_shopping_cart') || '[]');
+        appState.cart = Array.isArray(savedCart) ? savedCart : [];
+      } catch (e) {
+        appState.cart = [];
+      }
+    }
+
+    function saveCartToStorage() {
+      localStorage.setItem('av_shopping_cart', JSON.stringify(appState.cart));
+      updateCartBadgeUI();
+    }
+
+    /**
+     * =========================================================================
+     * FORMATTING & HELPER UTILITIES
+     * =========================================================================
+     */
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function getEffectivePrice(product) {
+      if (product.isPromo && product.promoPrice && Number(product.promoPrice) > 0 && Number(product.promoPrice) < Number(product.price)) {
+        return Number(product.promoPrice);
+      }
+      return Number(product.price);
+    }
+
+    function getDiscountPercent(product) {
+      if (!product.isPromo || !product.promoPrice || product.promoPrice >= product.price) return 0;
+      return Math.round(((product.price - product.promoPrice) / product.price) * 100);
+    }
+
+    function isSizeAvailable(sizeObj) {
+      return sizeObj && !sizeObj.blocked && Number(sizeObj.stock) > 0;
+    }
+
+    function getProductTotalStock(product) {
+      if (!product || !Array.isArray(product.sizes)) return 0;
+      return product.sizes.reduce((sum, s) => sum + (s.blocked ? 0 : Math.max(0, Number(s.stock))), 0);
+    }
+
+    function isProductPurchasable(product) {
+      if (!product || !product.isActive) return false;
+      return product.sizes.some(s => isSizeAvailable(s));
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const styles = {
+        success: 'bg-stone-900 text-white border-stone-700',
+        error: 'bg-red-600 text-white border-red-700',
+        warning: 'bg-amber-600 text-white border-amber-700',
+        info: 'bg-white text-stone-900 border-stone-200 shadow-lg'
+      };
+
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        warning: 'alert-triangle',
+        info: 'info'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border text-xs sm:text-sm font-medium shadow-xl transition-all duration-300 transform translate-y-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
+        <span class="flex-1">${message}</span>
+      `;
+
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Custom Confirmation Dialog (replaces window.confirm)
+    function showConfirmDialog(title, message) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirm-modal');
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        const okBtn = document.getElementById('confirm-ok-btn');
+        const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+        const cleanup = (result) => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          resolve(result);
+        };
+
+        okBtn.onclick = () => cleanup(true);
+        cancelBtn.onclick = () => cleanup(false);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * STOREFRONT RENDERING & NAVIGATION
+     * =========================================================================
+     */
+    function applySettingsToStorefront() {
+      const s = appState.settings;
+      if (!s) return;
+
+      document.title = `${s.brandName} — Loja Oficial de Calças`;
+      document.getElementById('header-brand-name').textContent = s.brandName;
+      document.getElementById('header-brand-sub').textContent = s.brandSub;
+      document.getElementById('top-announcement-bar').textContent = s.topBarText;
+
+      document.getElementById('hero-eyebrow').textContent = s.heroEyebrow;
+      document.getElementById('hero-title').textContent = s.heroTitle;
+      document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+      document.getElementById('hero-cta-btn').textContent = s.heroCtaText;
+      document.getElementById('hero-banner-img').src = s.heroImage;
+
+      document.getElementById('section-hero').classList.toggle('hidden', !s.showHero);
+      document.getElementById('section-categories').classList.toggle('hidden', !s.showCategories);
+      document.getElementById('section-featured').classList.toggle('hidden', !s.showFeatured);
+      document.getElementById('section-new-arrivals').classList.toggle('hidden', !s.showNewArrivals);
+
+      document.getElementById('footer-brand-name').textContent = s.brandName;
+      document.getElementById('footer-about-text').textContent = s.footerAbout;
+      document.getElementById('footer-whatsapp-display').textContent = s.footerWhatsapp;
+      document.getElementById('footer-address-display').textContent = s.footerAddress;
+      document.getElementById('footer-hours-display').textContent = s.footerHours;
+      document.getElementById('footer-copyright').textContent = `© 2026 ${s.brandName}. Todos os direitos reservados.`;
+    }
+
+    function navigateStore(viewName, productId = null) {
+      appState.currentStoreView = viewName;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('view-home').classList.toggle('hidden', viewName !== 'home');
+      document.getElementById('view-catalog').classList.toggle('hidden', viewName !== 'catalog');
+      document.getElementById('view-product-detail').classList.toggle('hidden', viewName !== 'product');
+
+      if (viewName === 'home') {
+        renderHomeSections();
+      } else if (viewName === 'catalog') {
+        renderCatalogFiltersUI();
+        applyCatalogFilters();
+      } else if (viewName === 'product' && productId) {
+        openProductDetail(productId);
+      }
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu(open) {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      drawer.classList.toggle('hidden', !open);
+    }
+
+    function toggleSearchOverlay(open) {
+      const overlay = document.getElementById('search-overlay');
+      overlay.classList.toggle('hidden', !open);
+      if (open) {
+        const input = document.getElementById('global-search-input');
+        input.value = appState.filters.search;
+        setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    function handleGlobalSearch(query) {
+      appState.filters.search = query;
+      const filterInput = document.getElementById('filter-search-input');
+      if (filterInput) filterInput.value = query;
+      if (appState.currentStoreView !== 'catalog') {
+        navigateStore('catalog');
+      } else {
+        applyCatalogFilters();
+      }
+    }
+
+    function filterByCategory(categoryName) {
+      appState.filters.category = categoryName;
+      appState.filters.onlyPromo = false;
+      appState.filters.sort = 'featured';
+      navigateStore('catalog');
+    }
+
+    function filterByQuickTag(tag) {
+      resetCatalogFilters(false);
+      if (tag === 'new') {
+        appState.filters.sort = 'newest';
+      } else if (tag === 'promo') {
+        appState.filters.onlyPromo = true;
+      }
+      navigateStore('catalog');
+    }
+
+    // Build Product Card HTML
+    function createProductCardHTML(product) {
+      const effectivePrice = getEffectivePrice(product);
+      const discount = getDiscountPercent(product);
+      const purchasable = isProductPurchasable(product);
+      const availableSizes = product.sizes.filter(isSizeAvailable).map(s => s.size);
+      const coverImg = (product.images && product.images[0]) || 'https://placehold.co/600x800/E7E2D8/292520?text=Calca';
+
+      return `
+        <article onclick="navigateStore('product', '${product.id}')" class="group cursor-pointer flex flex-col">
+          <div class="relative aspect-3/4 w-full bg-stone-200/70 rounded-2xl overflow-hidden mb-3">
+            <img 
+              src="${coverImg}" 
+              alt="${product.name}" 
+              loading="lazy"
+              class="product-card-img w-full h-full object-cover object-center ${!purchasable ? 'opacity-65 grayscale-[30%]' : ''}"
+              onerror="this.src='https://placehold.co/600x800/E7E2D8/292520?text=Atelier+Vertice'"
+            />
+
+            <!-- Top Left Badges -->
+            <div class="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
+              ${!purchasable ? `
+                <span class="px-2.5 py-1 rounded-full bg-stone-900/90 text-white text-[10px] uppercase tracking-wider font-semibold">
+                  Esgotado
+                </span>
+              ` : `
+                ${product.isNew ? `
+                  <span class="px-2.5 py-1 rounded-full bg-white/95 text-stone-900 text-[10px] uppercase tracking-wider font-semibold shadow-2xs">
+                    Novo
+                  </span>
+                ` : ''}
+                ${discount > 0 ? `
+                  <span class="px-2.5 py-1 rounded-full bg-terracotta-500 text-white text-[10px] uppercase tracking-wider font-semibold shadow-2xs">
+                    -${discount}%
+                  </span>
+                ` : ''}
+              `}
+            </div>
+
+            <!-- Hover Available Sizes Bar (Desktop) -->
+            ${purchasable ? `
+              <div class="hidden sm:flex absolute inset-x-2.5 bottom-2.5 p-2.5 rounded-xl bg-white/92 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-between">
+                <span class="text-[10px] uppercase tracking-wider text-stone-500 font-medium">Tam:</span>
+                <div class="flex items-center gap-1">
+                  ${availableSizes.slice(0, 5).map(sz => `<span class="text-[11px] font-semibold text-stone-900 px-1.5 py-0.5 bg-stone-100 rounded">${sz}</span>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Info -->
+          <div class="flex-1 flex flex-col justify-between space-y-1 px-0.5">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.16em] text-stone-400 font-medium block">${product.category}</span>
+              <h3 class="text-sm sm:text-[15px] font-medium text-stone-900 group-hover:text-stone-600 transition line-clamp-2 leading-snug mt-0.5">
+                ${product.name}
+              </h3>
+            </div>
+
+            <div class="pt-1 flex items-baseline gap-2 flex-wrap">
+              ${discount > 0 ? `
+                <span class="text-sm sm:text-base font-semibold text-terracotta-600">${formatBRL(effectivePrice)}</span>
+                <span class="text-xs text-stone-400 line-through">${formatBRL(product.price)}</span>
+              ` : `
+                <span class="text-sm sm:text-base font-semibold text-stone-900">${formatBRL(effectivePrice)}</span>
+              `}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeSections() {
+      const activeProducts = appState.products.filter(p => p.isActive);
+
+      // Dynamic Categories Extraction
+      const categoriesMap = new Map();
+      activeProducts.forEach(p => {
+        if (!categoriesMap.has(p.category)) {
+          categoriesMap.set(p.category, p.images[0]);
+        }
+      });
+
+      const catGrid = document.getElementById('home-categories-grid');
+      const mobileCatMenu = document.getElementById('mobile-menu-categories');
+      
+      const catEntries = Array.from(categoriesMap.entries()).slice(0, 4);
+      catGrid.innerHTML = catEntries.map(([catName, imgUrl]) => `
+        <button onclick="filterByCategory('${catName}')" class="group relative aspect-4/5 rounded-2xl overflow-hidden bg-stone-200 text-left">
+          <img src="${imgUrl}" alt="${catName}" class="product-card-img w-full h-full object-cover" onerror="this.src='https://placehold.co/600x750/E7E2D8/292520?text=${encodeURIComponent(catName)}'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/15 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-stone-300 block">Explorar</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl leading-tight mt-0.5">${catName}</h3>
+          </div>
+        </button>
+      `).join('');
+
+      mobileCatMenu.innerHTML = Array.from(categoriesMap.keys()).map(catName => `
+        <button onclick="filterByCategory('${catName}'); toggleMobileMenu(false)" class="text-left py-2.5 px-2 text-sm text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded-xl">
+          ${catName}
+        </button>
+      `).join('');
+
+      // Featured Products
+      const featured = activeProducts.filter(p => p.isFeatured);
+      const featuredList = featured.length > 0 ? featured : activeProducts.slice(0, 4);
+      document.getElementById('home-featured-grid').innerHTML = featuredList.map(createProductCardHTML).join('');
+
+      // New Arrivals
+      const newArrivals = activeProducts.filter(p => p.isNew);
+      const newList = newArrivals.length > 0 ? newArrivals : activeProducts.slice(0, 4);
+      document.getElementById('home-new-grid').innerHTML = newList.map(createProductCardHTML).join('');
+    }
+
+    /**
+     * =========================================================================
+     * CATALOG FILTERING & SORTING
+     * =========================================================================
+     */
+    function toggleFilterPanel() {
+      const panel = document.getElementById('catalog-filter-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function updatePriceFilterLabel(val) {
+      appState.filters.maxPrice = Number(val);
+      document.getElementById('filter-price-display').textContent = `Até ${formatBRL(val)}`;
+    }
+
+    function renderCatalogFiltersUI() {
+      const activeProducts = appState.products.filter(p => p.isActive);
+      const categories = ['Todas', ...new Set(activeProducts.map(p => p.category))];
+
+      // Category Pills
+      const pillsContainer = document.getElementById('catalog-category-pills');
+      pillsContainer.innerHTML = categories.map(cat => {
+        const isSelected = appState.filters.category === cat;
+        return `
+          <button onclick="selectCatalogCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition ${
+            isSelected 
+              ? 'bg-stone-900 text-white' 
+              : 'bg-white border border-stone-200 text-stone-700 hover:border-stone-400'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      // All distinct sizes across active products
+      const allSizes = new Set(['36', '38', '40', '42', '44']);
+      activeProducts.forEach(p => p.sizes.forEach(s => allSizes.add(s.size)));
+      const sortedSizes = ['Todos', ...Array.from(allSizes).sort()];
+
+      const sizesContainer = document.getElementById('filter-sizes-list');
+      sizesContainer.innerHTML = sortedSizes.map(sz => {
+        const isSelected = appState.filters.size === sz;
+        return `
+          <button type="button" onclick="selectCatalogSize('${sz}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+            isSelected
+              ? 'bg-stone-900 text-white border-stone-900'
+              : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-400'
+          }">
+            ${sz}
+          </button>
+        `;
+      }).join('');
+
+      // Sync inputs
+      document.getElementById('filter-search-input').value = appState.filters.search;
+      document.getElementById('filter-price-range').value = appState.filters.maxPrice;
+      document.getElementById('filter-price-display').textContent = `Até ${formatBRL(appState.filters.maxPrice)}`;
+      document.getElementById('filter-only-available').checked = appState.filters.onlyAvailable;
+      document.getElementById('filter-only-promo').checked = appState.filters.onlyPromo;
+      document.getElementById('catalog-sort-select').value = appState.filters.sort;
+    }
+
+    function selectCatalogCategory(cat) {
+      appState.filters.category = cat;
+      renderCatalogFiltersUI();
+      applyCatalogFilters();
+    }
+
+    function selectCatalogSize(sz) {
+      appState.filters.size = sz;
+      renderCatalogFiltersUI();
+      applyCatalogFilters();
+    }
+
+    function resetCatalogFilters(reRender = true) {
+      appState.filters = {
+        category: 'Todas',
+        search: '',
+        size: 'Todos',
+        maxPrice: 1000,
+        onlyAvailable: false,
+        onlyPromo: false,
+        sort: 'featured'
+      };
+      if (reRender) {
+        renderCatalogFiltersUI();
+        applyCatalogFilters();
+      }
+    }
+
+    function applyCatalogFilters() {
+      const searchVal = document.getElementById('filter-search-input').value.trim().toLowerCase();
+      appState.filters.search = searchVal;
+      appState.filters.onlyAvailable = document.getElementById('filter-only-available').checked;
+      appState.filters.onlyPromo = document.getElementById('filter-only-promo').checked;
+      appState.filters.sort = document.getElementById('catalog-sort-select').value;
+
+      let list = appState.products.filter(p => p.isActive);
+
+      // Category
+      if (appState.filters.category !== 'Todas') {
+        list = list.filter(p => p.category === appState.filters.category);
+      }
+
+      // Search
+      if (searchVal) {
+        list = list.filter(p => 
+          p.name.toLowerCase().includes(searchVal) || 
+          p.category.toLowerCase().includes(searchVal) ||
+          p.description.toLowerCase().includes(searchVal)
+        );
+      }
+
+      // Size available
+      if (appState.filters.size !== 'Todos') {
+        list = list.filter(p => 
+          p.sizes.some(s => s.size === appState.filters.size && isSizeAvailable(s))
+        );
+      }
+
+      // Max Price
+      list = list.filter(p => getEffectivePrice(p) <= appState.filters.maxPrice);
+
+      // Only Available
+      if (appState.filters.onlyAvailable) {
+        list = list.filter(p => isProductPurchasable(p));
+      }
+
+      // Only Promo
+      if (appState.filters.onlyPromo) {
+        list = list.filter(p => getDiscountPercent(p) > 0);
+      }
+
+      // Sorting
+      if (appState.filters.sort === 'price-asc') {
+        list.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+      } else if (appState.filters.sort === 'price-desc') {
+        list.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+      } else if (appState.filters.sort === 'newest') {
+        list.sort((a, b) => (b.isNew === a.isNew ? new Date(b.createdAt) - new Date(a.createdAt) : b.isNew ? 1 : -1));
+      } else {
+        list.sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+      }
+
+      // Update active filter count badge
+      let activeCount = 0;
+      if (appState.filters.category !== 'Todas') activeCount++;
+      if (appState.filters.size !== 'Todos') activeCount++;
+      if (appState.filters.search) activeCount++;
+      if (appState.filters.maxPrice < 1000) activeCount++;
+      if (appState.filters.onlyAvailable) activeCount++;
+      if (appState.filters.onlyPromo) activeCount++;
+
+      const badge = document.getElementById('active-filters-badge');
+      badge.textContent = activeCount;
+      badge.classList.toggle('hidden', activeCount === 0);
+
+      // Render Results
+      const grid = document.getElementById('catalog-products-grid');
+      const empty = document.getElementById('catalog-empty-state');
+      document.getElementById('catalog-count-label').textContent = `${list.length} ${list.length === 1 ? 'peça encontrada' : 'peças encontradas'}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(createProductCardHTML).join('');
+      }
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * INDIVIDUAL PRODUCT DETAIL PAGE (PDP)
+     * =========================================================================
+     */
+    async function openProductDetail(productId) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product || !product.isActive) {
+        showToast('Este produto não está disponível no momento.', 'warning');
+        navigateStore('catalog');
+        return;
+      }
+
+      appState.selectedProductId = productId;
+      appState.selectedPDPSize = null;
+
+      // Increment view counter for admin analytics
+      product.viewsCount = (product.viewsCount || 0) + 1;
+      await dbPut('products', product);
+
+      document.getElementById('pdp-breadcrumb-name').textContent = product.name;
+      document.getElementById('pdp-category').textContent = product.category;
+      document.getElementById('pdp-title').textContent = product.name;
+      document.getElementById('pdp-description').textContent = product.description;
+
+      // Gallery
+      const images = (product.images && product.images.length > 0) ? product.images : ['https://placehold.co/800x1000/E7E2D8/292520?text=Atelier+Vertice'];
+      const mainImg = document.getElementById('pdp-main-image');
+      mainImg.src = images[0];
+      mainImg.alt = product.name;
+
+      const thumbsContainer = document.getElementById('pdp-thumbnails');
+      thumbsContainer.innerHTML = images.map((img, idx) => `
+        <button onclick="selectPDPImage('${img}', this)" class="pdp-thumb-btn w-16 sm:w-full aspect-3/4 rounded-xl overflow-hidden border-2 transition shrink-0 ${idx === 0 ? 'border-stone-900' : 'border-transparent opacity-70 hover:opacity-100'}">
+          <img src="${img}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      // Badges
+      const discount = getDiscountPercent(product);
+      document.getElementById('pdp-badges').innerHTML = `
+        ${product.isNew ? `<span class="px-3 py-1 rounded-full bg-white/95 text-stone-900 text-[11px] uppercase tracking-wider font-semibold shadow-xs">Lançamento</span>` : ''}
+        ${discount > 0 ? `<span class="px-3 py-1 rounded-full bg-terracotta-500 text-white text-[11px] uppercase tracking-wider font-semibold shadow-xs">-${discount}% OFF</span>` : ''}
+      `;
+
+      // Price
+      const effectivePrice = getEffectivePrice(product);
+      document.getElementById('pdp-price-container').innerHTML = discount > 0 ? `
+        <span class="text-2xl sm:text-3xl font-semibold text-terracotta-600">${formatBRL(effectivePrice)}</span>
+        <span class="text-base text-stone-400 line-through">${formatBRL(product.price)}</span>
+      ` : `
+        <span class="text-2xl sm:text-3xl font-semibold text-stone-900">${formatBRL(effectivePrice)}</span>
+      `;
+
+      // Sizes Grid
+      renderPDPSizes(product);
+
+      // Related Products
+      const related = appState.products
+        .filter(p => p.isActive && p.id !== product.id)
+        .sort((a, b) => (a.category === product.category ? -1 : 1))
+        .slice(0, 4);
+      document.getElementById('pdp-related-grid').innerHTML = related.map(createProductCardHTML).join('');
+      lucide.createIcons();
+    }
+
+    function selectPDPImage(imgSrc, btnEl) {
+      document.getElementById('pdp-main-image').src = imgSrc;
+      document.querySelectorAll('.pdp-thumb-btn').forEach(b => {
+        b.classList.remove('border-stone-900');
+        b.classList.add('border-transparent', 'opacity-70');
+      });
+      btnEl.classList.add('border-stone-900');
+      btnEl.classList.remove('border-transparent', 'opacity-70');
+    }
+
+    function renderPDPSizes(product) {
+      const grid = document.getElementById('pdp-sizes-grid');
+      const purchasable = isProductPurchasable(product);
+      const addBtn = document.getElementById('pdp-add-btn');
+      const availNote = document.getElementById('pdp-availability-note');
+
+      grid.innerHTML = product.sizes.map(s => {
+        const available = isSizeAvailable(s);
+        const isSelected = appState.selectedPDPSize === s.size;
+
+        if (!available) {
+          return `
+            <button type="button" disabled title="Numeração indisponível" class="size-unavailable py-3 px-2 rounded-xl border border-stone-200 bg-stone-100/70 text-stone-400 text-sm font-medium cursor-not-allowed">
+              ${s.size}
+            </button>
+          `;
+        }
+
+        return `
+          <button type="button" onclick="selectPDPSize('${s.size}')" class="py-3 px-2 rounded-xl border text-sm font-semibold transition ${
+            isSelected
+              ? 'border-stone-900 bg-stone-900 text-white shadow-xs'
+              : 'border-stone-300 bg-white text-stone-900 hover:border-stone-900'
+          }">
+            ${s.size}
+          </button>
+        `;
+      }).join('');
+
+      if (!purchasable) {
+        addBtn.disabled = true;
+        addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        addBtn.innerHTML = `<span>Produto Esgotado</span>`;
+        availNote.textContent = 'Todas as numerações deste modelo estão temporariamente indisponíveis.';
+      } else {
+        addBtn.disabled = false;
+        addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        addBtn.innerHTML = `<i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Adicionar à Sacola</span>`;
+        availNote.textContent = 'Pronta entrega • Envio imediato após confirmação.';
+      }
+      lucide.createIcons();
+    }
+
+    function selectPDPSize(sizeStr) {
+      appState.selectedPDPSize = sizeStr;
+      const product = appState.products.find(p => p.id === appState.selectedProductId);
+      if (!product) return;
+
+      const sizeObj = product.sizes.find(s => s.size === sizeStr);
+      const hint = document.getElementById('pdp-stock-hint');
+      if (sizeObj && isSizeAvailable(sizeObj)) {
+        hint.textContent = sizeObj.stock <= 2 ? `Últimas ${sizeObj.stock} un. disponíveis!` : `${sizeObj.stock} unidades disponíveis`;
+        hint.className = sizeObj.stock <= 2 ? 'text-xs font-semibold text-terracotta-600' : 'text-xs text-emerald-700 font-medium';
+      }
+      renderPDPSizes(product);
+    }
+
+    function handleAddToCartFromPDP() {
+      const product = appState.products.find(p => p.id === appState.selectedProductId);
+      if (!product) return;
+
+      if (!appState.selectedPDPSize) {
+        showToast('Por favor, selecione uma numeração antes de adicionar.', 'warning');
+        return;
+      }
+
+      const sizeObj = product.sizes.find(s => s.size === appState.selectedPDPSize);
+      if (!sizeObj || !isSizeAvailable(sizeObj)) {
+        showToast('Esta numeração está indisponível no momento.', 'error');
+        renderPDPSizes(product);
+        return;
+      }
+
+      addToCart(product.id, appState.selectedPDPSize, 1);
+    }
+
+    /**
+     * =========================================================================
+     * SHOPPING CART & REAL-TIME INVENTORY VALIDATION
+     * =========================================================================
+     */
+    function addToCart(productId, sizeStr, qty = 1) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product || !product.isActive) {
+        showToast('Produto indisponível.', 'error');
+        return;
+      }
+
+      const sizeObj = product.sizes.find(s => s.size === sizeStr);
+      if (!sizeObj || !isSizeAvailable(sizeObj)) {
+        showToast(`Numeração ${sizeStr} esgotada.`, 'error');
+        return;
+      }
+
+      const existingItem = appState.cart.find(item => item.productId === productId && item.size === sizeStr);
+      const currentQtyInCart = existingItem ? existingItem.qty : 0;
+
+      if (currentQtyInCart + qty > sizeObj.stock) {
+        showToast(`Estoque máximo disponível para o tamanho ${sizeStr}: ${sizeObj.stock} un.`, 'warning');
+        return;
+      }
+
+      if (existingItem) {
+        existingItem.qty += qty;
+      } else {
+        appState.cart.push({ productId, size: sizeStr, qty });
+      }
+
+      saveCartToStorage();
+      showToast(`${product.name} (Tam. ${sizeStr}) adicionado à sacola!`, 'success');
+      toggleCartDrawer(true);
+    }
+
+    function updateCartItemQty(productId, sizeStr, delta) {
+      const idx = appState.cart.findIndex(item => item.productId === productId && item.size === sizeStr);
+      if (idx === -1) return;
+
+      const product = appState.products.find(p => p.id === productId);
+      const sizeObj = product ? product.sizes.find(s => s.size === sizeStr) : null;
+      const newQty = appState.cart[idx].qty + delta;
+
+      if (newQty <= 0) {
+        appState.cart.splice(idx, 1);
+      } else {
+        if (!sizeObj || !isSizeAvailable(sizeObj) || newQty > sizeObj.stock) {
+          showToast(`Limite de estoque atingido (${sizeObj ? sizeObj.stock : 0} un.).`, 'warning');
+          return;
+        }
+        appState.cart[idx].qty = newQty;
+      }
+
+      saveCartToStorage();
+      renderCartDrawerContent();
+    }
+
+    function removeCartItem(productId, sizeStr) {
+      appState.cart = appState.cart.filter(item => !(item.productId === productId && item.size === sizeStr));
+      saveCartToStorage();
+      renderCartDrawerContent();
+    }
+
+    async function clearEntireCart() {
+      const confirmed = await showConfirmDialog('Limpar sacola', 'Deseja remover todas as peças da sua sacola?');
+      if (!confirmed) return;
+      appState.cart = [];
+      saveCartToStorage();
+      renderCartDrawerContent();
+    }
+
+    function updateCartBadgeUI() {
+      const totalItems = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('header-cart-badge');
+      badge.textContent = totalItems;
+      badge.classList.toggle('hidden', totalItems === 0);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.toggle('hidden', !open);
+      if (open) {
+        setCartStep('bag');
+        renderCartDrawerContent();
+      }
+    }
+
+    function setCartStep(step) {
+      const bagStep = document.getElementById('cart-step-bag');
+      const chkStep = document.getElementById('cart-step-checkout');
+      const handoffStep = document.getElementById('cart-step-handoff');
+      const backBtn = document.getElementById('cart-back-btn');
+      const title = document.getElementById('cart-drawer-title');
+
+      bagStep.classList.toggle('hidden', step !== 'bag');
+      chkStep.classList.toggle('hidden', step !== 'checkout');
+      handoffStep.classList.toggle('hidden', step !== 'handoff');
+      backBtn.classList.toggle('hidden', step !== 'checkout');
+
+      if (step === 'bag') title.textContent = 'Sua Sacola';
+      if (step === 'checkout') title.textContent = 'Finalizar Pedido';
+      if (step === 'handoff') title.textContent = 'Concluir no WhatsApp';
+      lucide.createIcons();
+    }
+
+    // Validate Cart Against Real-Time Database Inventory
+    function validateCartInventory() {
+      let hasInvalidItems = false;
+      const enrichedItems = appState.cart.map(item => {
+        const product = appState.products.find(p => p.id === item.productId);
+        const sizeObj = product ? product.sizes.find(s => s.size === item.size) : null;
+
+        let issue = null;
+        if (!product || !product.isActive) {
+          issue = 'Produto indisponível na loja';
+          hasInvalidItems = true;
+        } else if (!sizeObj || !isSizeAvailable(sizeObj)) {
+          issue = `Numeração ${item.size} esgotada`;
+          hasInvalidItems = true;
+        } else if (item.qty > sizeObj.stock) {
+          issue = `Apenas ${sizeObj.stock} un. em estoque`;
+          hasInvalidItems = true;
+        }
+
+        const unitPrice = product ? getEffectivePrice(product) : 0;
+        return {
+          ...item,
+          product,
+          sizeObj,
+          unitPrice,
+          subtotal: unitPrice * item.qty,
+          issue
+        };
+      });
+
+      return { enrichedItems, hasInvalidItems };
+    }
+
+    function renderCartDrawerContent() {
+      const { enrichedItems, hasInvalidItems } = validateCartInventory();
+      const totalItems = enrichedItems.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = enrichedItems.reduce((sum, i) => sum + (i.issue ? 0 : i.subtotal), 0);
+
+      document.getElementById('cart-drawer-count').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+
+      const itemsContainer = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('cart-empty-state');
+      const bagFooter = document.getElementById('cart-bag-footer');
+      const stockAlert = document.getElementById('cart-stock-alert');
+      const proceedBtn = document.getElementById('cart-proceed-btn');
+
+      if (enrichedItems.length === 0) {
+        itemsContainer.classList.add('hidden');
+        bagFooter.classList.add('hidden');
+        stockAlert.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      itemsContainer.classList.remove('hidden');
+      bagFooter.classList.remove('hidden');
+      stockAlert.classList.toggle('hidden', !hasInvalidItems);
+
+      proceedBtn.disabled = hasInvalidItems;
+      proceedBtn.classList.toggle('opacity-50', hasInvalidItems);
+      proceedBtn.classList.toggle('cursor-not-allowed', hasInvalidItems);
+
+      itemsContainer.innerHTML = enrichedItems.map(item => {
+        const name = item.product ? item.product.name : 'Produto removido';
+        const img = (item.product && item.product.images[0]) || 'https://placehold.co/200x260/E7E2D8/292520?text=Calca';
+
+        return `
+          <div class="flex gap-3.5 p-3 rounded-2xl bg-white border ${item.issue ? 'border-red-300 bg-red-50/40' : 'border-stone-200/80'}">
+            <img src="${img}" alt="${name}" class="w-20 h-26 object-cover rounded-xl bg-stone-100 shrink-0" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-xs sm:text-sm font-medium text-stone-900 line-clamp-2 leading-snug">${name}</h4>
+                  <button onclick="removeCartItem('${item.productId}', '${item.size}')" aria-label="Remover item" class="text-stone-400 hover:text-red-600 p-1">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p class="text-xs text-stone-500 mt-0.5">Tamanho: <strong class="text-stone-800">${item.size}</strong></p>
+                ${item.issue ? `<p class="text-[11px] font-semibold text-red-600 mt-1">${item.issue}</p>` : ''}
+              </div>
+
+              <div class="flex items-center justify-between mt-2.5">
+                <div class="inline-flex items-center border border-stone-200 rounded-full bg-stone-50">
+                  <button onclick="updateCartItemQty('${item.productId}', '${item.size}', -1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-stone-900">-</button>
+                  <span class="px-2.5 text-xs font-semibold text-stone-900">${item.qty}</span>
+                  <button onclick="updateCartItemQty('${item.productId}', '${item.size}', 1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-stone-900">+</button>
+                </div>
+                <span class="text-sm font-semibold text-stone-900">${formatBRL(item.subtotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal-value').textContent = formatBRL(subtotal);
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * CHECKOUT & WHATSAPP ORDER GENERATION
+     * =========================================================================
+     */
+    function proceedToCheckoutForm() {
+      const { enrichedItems, hasInvalidItems } = validateCartInventory();
+      if (enrichedItems.length === 0) return;
+      if (hasInvalidItems) {
+        showToast('Corrija os itens indisponíveis na sacola antes de prosseguir.', 'error');
+        return;
+      }
+
+      const total = enrichedItems.reduce((sum, i) => sum + i.subtotal, 0);
+      document.getElementById('chk-mini-summary').innerHTML = enrichedItems.map(i => `
+        <div class="flex justify-between gap-2">
+          <span class="truncate">${i.qty}x ${i.product.name} (Tam. ${i.size})</span>
+          <span class="font-medium shrink-0">${formatBRL(i.subtotal)}</span>
+        </div>
+      `).join('');
+      document.getElementById('chk-total-display').textContent = formatBRL(total);
+
+      setCartStep('checkout');
+    }
+
+    function toggleAddressRequirement() {
+      const deliveryMode = document.querySelector('input[name="chk-delivery"]:checked').value;
+      const addressInput = document.getElementById('chk-address');
+      const star = document.getElementById('chk-address-req-star');
+
+      if (deliveryMode === 'Retirada') {
+        addressInput.required = false;
+        star.classList.add('hidden');
+        addressInput.placeholder = 'Opcional para retirada na loja';
+      } else {
+        addressInput.required = true;
+        star.classList.remove('hidden');
+        addressInput.placeholder = 'Rua, número, complemento e CEP';
+      }
+    }
+
+    function buildWhatsAppOrderMessage(order) {
+      const itemsBlock = order.items.map(item => [
+        `Produto: ${item.productName}`,
+        `Tamanho: ${item.size}`,
+        `Quantidade: ${item.qty}`,
+        `Valor unitário: ${formatBRL(item.unitPrice)}`,
+        `Subtotal: ${formatBRL(item.subtotal)}`
+      ].join('\n')).join('\n\n');
+
+      const enderecoTexto = order.customer.delivery === 'Retirada' && !order.customer.address
+        ? 'Retirada na loja'
+        : (order.customer.address || 'Não informado');
+
+      const obsTexto = order.customer.notes && order.customer.notes.trim() !== ''
+        ? order.customer.notes.trim()
+        : 'Nenhuma';
+
+      return [
+        'Olá! Gostaria de realizar o seguinte pedido:',
+        'RESUMO DO PEDIDO',
+        itemsBlock,
+        'DADOS DO CLIENTE',
+        `Nome: ${order.customer.name}`,
+        `Telefone: ${order.customer.phone}`,
+        `Cidade: ${order.customer.city}`,
+        `Bairro: ${order.customer.neighborhood}`,
+        `Endereço: ${enderecoTexto}`,
+        `Entrega: ${order.customer.delivery}`,
+        `Observações: ${obsTexto}`,
+        `TOTAL DO PEDIDO: ${formatBRL(order.total)}`,
+        'Aguardo a confirmação. Obrigado(a)!'
+      ].join('\n');
+    }
+
+    async function submitWhatsAppOrder(event) {
+      event.preventDefault();
+
+      // Re-validate stock on server/DB right before order registration
+      await loadAllFromDatabase();
+      const { enrichedItems, hasInvalidItems } = validateCartInventory();
+
+      if (enrichedItems.length === 0 || hasInvalidItems) {
+        showToast('Um item da sacola ficou indisponível. Verifique sua sacola.', 'error');
+        setCartStep('bag');
+        renderCartDrawerContent();
+        return;
+      }
+
+      const name = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const delivery = document.querySelector('input[name="chk-delivery"]:checked').value;
+      const city = document.getElementById('chk-city').value.trim();
+      const neighborhood = document.getElementById('chk-neighborhood').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+      const notes = document.getElementById('chk-notes').value.trim();
+
+      if (!name || !phone || !city || !neighborhood || (delivery === 'Entrega' && !address)) {
+        showToast('Preencha todos os campos obrigatórios.', 'warning');
+        return;
+      }
+
+      const orderNumber = Math.floor(1000 + Math.random() * 9000);
+      const total = enrichedItems.reduce((sum, i) => sum + i.subtotal, 0);
+
+      // Register order in database WITHOUT reducing stock yet (stock only reduces when admin confirms!)
+      const newOrder = {
+        id: `ord-${Date.now()}`,
+        code: `#${orderNumber}`,
+        createdAt: new Date().toISOString(),
+        status: 'Aguardando confirmação',
+        stockDeducted: false,
+        customer: { name, phone, city, neighborhood, address, delivery, notes },
+        items: enrichedItems.map(i => ({
+          productId: i.productId,
+          productName: i.product.name,
+          size: i.size,
+          qty: i.qty,
+          unitPrice: i.unitPrice,
+          subtotal: i.subtotal
+        })),
+        total
+      };
+
+      await dbPut('orders', newOrder);
+      appState.orders.unshift(newOrder);
+      appState.lastGeneratedOrder = newOrder;
+
+      const message = buildWhatsAppOrderMessage(newOrder);
+      const encodedMessage = encodeURIComponent(message);
+      const waUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+      // Configure Handoff Screen (Do NOT clear cart automatically before user confirms sending)
+      document.getElementById('handoff-order-code').textContent = newOrder.code;
+      document.getElementById('handoff-reopen-wa-btn').href = waUrl;
+      setCartStep('handoff');
+
+      // Open WhatsApp
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyWhatsAppMessageFallback() {
+      if (!appState.lastGeneratedOrder) return;
+      const msg = buildWhatsAppOrderMessage(appState.lastGeneratedOrder);
+      const textarea = document.createElement('textarea');
+      textarea.value = msg;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Mensagem copiada! Cole no WhatsApp da loja.', 'success');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function acknowledgeHandoffAndClear() {
+      appState.cart = [];
+      saveCartToStorage();
+      toggleCartDrawer(false);
+      showToast('Sacola limpa. Obrigada pela preferência!', 'success');
+    }
+
+    /**
+     * =========================================================================
+     * ADMIN AUTHENTICATION & NAVIGATION
+     * =========================================================================
+     */
+    function openAdminPortal() {
+      if (appState.isAdminAuthenticated) {
+        enterAdminWorkspace();
+      } else {
+        const modal = document.getElementById('admin-login-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAdminLogin() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('admin-login-user').value.trim();
+      const pass = document.getElementById('admin-login-pass').value.trim();
+
+      if (user === 'admin' && pass === 'vertice2026') {
+        appState.isAdminAuthenticated = true;
+        sessionStorage.setItem('av_admin_auth', 'true');
+        closeAdminLogin();
+        enterAdminWorkspace();
+        showToast('Bem-vinda ao Painel Administrativo!', 'success');
+      } else {
+        showToast('Usuário ou senha incorretos.', 'error');
+      }
+    }
+
+    function enterAdminWorkspace() {
+      document.getElementById('storefront-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      switchAdminTab('dashboard');
+    }
+
+    function exitAdminToStore() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('storefront-view').classList.remove('hidden');
+      applySettingsToStorefront();
+      navigateStore(appState.currentStoreView, appState.selectedProductId);
+      renderCartDrawerContent();
+    }
+
+    function logoutAdmin() {
+      appState.isAdminAuthenticated = false;
+      sessionStorage.removeItem('av_admin_auth');
+      exitAdminToStore();
+      showToast('Sessão administrativa encerrada.', 'info');
+    }
+
+    function toggleAdminMobileSidebar(open) {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('admin-sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      toggleAdminMobileSidebar(false);
+      const tabs = ['dashboard', 'products', 'orders', 'promotions', 'storefront'];
+      tabs.forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.adminNav === tabName;
+        btn.className = `admin-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition ${
+          isActive ? 'bg-white text-stone-900 shadow-xs' : 'text-stone-300 hover:bg-stone-800 hover:text-white'
+        }`;
+      });
+
+      if (tabName === 'dashboard') renderAdminDashboard();
+      if (tabName === 'products') renderAdminProductsList();
+      if (tabName === 'orders') renderAdminOrdersList();
+      if (tabName === 'promotions') renderAdminPromotionsList();
+      if (tabName === 'storefront') loadStorefrontSettingsIntoForm();
+
+      updatePendingOrdersBadge();
+      lucide.createIcons();
+    }
+
+    function updatePendingOrdersBadge() {
+      const pendingCount = appState.orders.filter(o => o.status === 'Aguardando confirmação').length;
+      const badge = document.getElementById('admin-pending-orders-badge');
+      badge.textContent = pendingCount;
+      badge.classList.toggle('hidden', pendingCount === 0);
+    }
+
+    /**
+     * =========================================================================
+     * ADMIN DASHBOARD
+     * =========================================================================
+     */
+    function renderAdminDashboard() {
+      const total = appState.products.length;
+      const active = appState.products.filter(p => p.isActive && isProductPurchasable(p)).length;
+      const unavailable = appState.products.filter(p => !p.isActive || !isProductPurchasable(p)).length;
+      const totalOrders = appState.orders.length;
+
+      document.getElementById('kpi-total-products').textContent = total;
+      document.getElementById('kpi-active-products').textContent = active;
+      document.getElementById('kpi-unavailable-products').textContent = unavailable;
+      document.getElementById('kpi-total-orders').textContent = totalOrders;
+
+      // Low stock sizes
+      const lowStockEntries = [];
+      appState.products.forEach(p => {
+        p.sizes.forEach(s => {
+          if (s.blocked || Number(s.stock) <= 2) {
+            lowStockEntries.push({ product: p, sizeObj: s });
+          }
+        });
+      });
+
+      const lowStockContainer = document.getElementById('dashboard-low-stock-list');
+      if (lowStockEntries.length === 0) {
+        lowStockContainer.innerHTML = `<p class="text-xs text-stone-500 py-4 text-center">Todo o estoque está saudável.</p>`;
+      } else {
+        lowStockContainer.innerHTML = lowStockEntries.map(({ product, sizeObj }) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 border border-stone-200/70 text-xs">
+            <div class="min-w-0 pr-2">
+              <p class="font-semibold text-stone-900 truncate">${product.name}</p>
+              <p class="text-stone-500">Numeração <strong class="text-stone-800">${sizeObj.size}</strong></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${sizeObj.blocked 
+                ? `<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-semibold">Bloqueado</span>`
+                : sizeObj.stock === 0
+                  ? `<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 font-semibold">Esgotado (0)</span>`
+                  : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold">Restam ${sizeObj.stock} un.</span>`
+              }
+              <button onclick="openProductEditorModal('${product.id}')" class="p-1.5 text-stone-600 hover:text-stone-900 underline">Ajustar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Popular products
+      const popular = [...appState.products].sort((a, b) => (b.viewsCount || 0) - (a.viewsCount || 0)).slice(0, 5);
+      document.getElementById('dashboard-popular-list').innerHTML = popular.map(p => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 border border-stone-200/70 text-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.images[0] || ''}" class="w-9 h-11 object-cover rounded-lg bg-stone-200 shrink-0" />
+            <div class="min-w-0">
+              <p class="font-semibold text-stone-900 truncate">${p.name}</p>
+              <p class="text-stone-500">${p.category} • Estoque total: ${getProductTotalStock(p)} un.</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-700 font-medium shrink-0">
+            ${p.viewsCount || 0} acessos
+          </span>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * =========================================================================
+     * ADMIN PRODUCTS & GRANULAR SIZE/STOCK CONTROL
+     * =========================================================================
+     */
+    function renderAdminProductsList() {
+      const search = (document.getElementById('admin-product-search').value || '').toLowerCase();
+      const statusFilter = document.getElementById('admin-product-status-filter').value;
+
+      let list = [...appState.products];
+      if (search) {
+        list = list.filter(p => p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search));
+      }
+      if (statusFilter === 'active') list = list.filter(p => p.isActive);
+      if (statusFilter === 'inactive') list = list.filter(p => !p.isActive);
+
+      const container = document.getElementById('admin-products-list');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-sm text-stone-500 border border-stone-200">Nenhum produto encontrado.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(product => {
+        const effectivePrice = getEffectivePrice(product);
+        const totalStock = getProductTotalStock(product);
+
+        return `
+          <div class="bg-white rounded-2xl border ${product.isActive ? 'border-stone-200/90' : 'border-red-200 bg-red-50/20'} p-4 sm:p-5 shadow-2xs space-y-4">
+            
+            <!-- Top Row: Image, Title, Price & Quick Toggles -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <img src="${product.images[0] || ''}" alt="${product.name}" class="w-16 h-20 object-cover rounded-xl bg-stone-100 shrink-0" />
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${product.isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+                      ${product.isActive ? 'Ativo na Vitrine' : 'Desativado'}
+                    </span>
+                    <span class="text-[11px] text-stone-400 font-medium">${product.category}</span>
+                    ${product.isFeatured ? `<span class="px-2 py-0.5 rounded-md bg-stone-900 text-white text-[10px] font-semibold">Destaque</span>` : ''}
+                    ${product.isNew ? `<span class="px-2 py-0.5 rounded-md bg-stone-200 text-stone-800 text-[10px] font-semibold">Lançamento</span>` : ''}
+                    ${product.isPromo ? `<span class="px-2 py-0.5 rounded-md bg-terracotta-500 text-white text-[10px] font-semibold">Promoção</span>` : ''}
+                  </div>
+                  <h3 class="text-base font-semibold text-stone-900">${product.name}</h3>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="font-bold text-stone-900">${formatBRL(effectivePrice)}</span>
+                    ${product.isPromo && product.promoPrice ? `<span class="text-stone-400 line-through">${formatBRL(product.price)}</span>` : ''}
+                    <span class="text-stone-400">• Estoque total: <strong>${totalStock} un.</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleProductActiveState('${product.id}')" class="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-xs font-medium text-stone-700 flex items-center gap-1.5">
+                  <i data-lucide="${product.isActive ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>
+                  <span>${product.isActive ? 'Desativar' : 'Ativar'}</span>
+                </button>
+                <button onclick="openProductEditorModal('${product.id}')" class="px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium flex items-center gap-1.5">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <span>Editar</span>
+                </button>
+                <button onclick="duplicateProduct('${product.id}')" title="Duplicar produto" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-600">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+                <button onclick="deleteProductWithConfirm('${product.id}')" title="Excluir produto" class="p-2 rounded-xl border border-red-200 hover:bg-red-50 text-red-600">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Quick Size & Stock Control Bar -->
+            <div class="pt-3 border-t border-stone-100">
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-400 mb-2">Controle Rápido de Numerações (Clique para bloquear/desbloquear ou ajuste estoque):</p>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                ${product.sizes.map((s, sIdx) => {
+                  const available = isSizeAvailable(s);
+                  return `
+                    <div class="p-2.5 rounded-xl border ${available ? 'border-stone-200 bg-stone-50/70' : 'border-red-200 bg-red-50/50'} flex flex-col gap-1.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-stone-900">Tam. ${s.size}</span>
+                        <button onclick="quickToggleSizeBlock('${product.id}', ${sIdx})" title="${s.blocked ? 'Desbloquear numeração' : 'Bloquear numeração'}" class="px-2 py-0.5 rounded text-[10px] font-semibold ${
+                          s.blocked 
+                            ? 'bg-red-600 text-white' 
+                            : available 
+                              ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' 
+                              : 'bg-stone-200 text-stone-600'
+                        }">
+                          ${s.blocked ? 'Bloqueado' : available ? 'Disponível' : 'Esgotado'}
+                        </button>
+                      </div>
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-[11px] text-stone-500">Qtd:</span>
+                        <div class="flex items-center gap-1">
+                          <button onclick="quickAdjustSizeStock('${product.id}', ${sIdx}, -1)" class="w-6 h-6 rounded bg-white border border-stone-200 text-xs font-bold hover:bg-stone-100">-</button>
+                          <span class="w-6 text-center text-xs font-semibold text-stone-900">${s.stock}</span>
+                          <button onclick="quickAdjustSizeStock('${product.id}', ${sIdx}, 1)" class="w-6 h-6 rounded bg-white border border-stone-200 text-xs font-bold hover:bg-stone-100">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function toggleProductActiveState(productId) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product) return;
+      product.isActive = !product.isActive;
+      await dbPut('products', product);
+      renderAdminProductsList();
+      showToast(`Produto ${product.isActive ? 'ativado' : 'desativado'} na vitrine.`, 'success');
+    }
+
+    async function quickToggleSizeBlock(productId, sizeIdx) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product || !product.sizes[sizeIdx]) return;
+      product.sizes[sizeIdx].blocked = !product.sizes[sizeIdx].blocked;
+      await dbPut('products', product);
+      renderAdminProductsList();
+      const s = product.sizes[sizeIdx];
+      showToast(`Numeração ${s.size} ${s.blocked ? 'bloqueada' : 'desbloqueada'}.`, 'info');
+    }
+
+    async function quickAdjustSizeStock(productId, sizeIdx, delta) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product || !product.sizes[sizeIdx]) return;
+      const current = Number(product.sizes[sizeIdx].stock) || 0;
+      product.sizes[sizeIdx].stock = Math.max(0, current + delta);
+      await dbPut('products', product);
+      renderAdminProductsList();
+    }
+
+    async function duplicateProduct(productId) {
+      const original = appState.products.find(p => p.id === productId);
+      if (!original) return;
+
+      const copy = JSON.parse(JSON.stringify(original));
+      copy.id = `prod-${Date.now()}`;
+      copy.name = `${original.name} (Cópia)`;
+      copy.createdAt = new Date().toISOString();
+      copy.viewsCount = 0;
+
+      await dbPut('products', copy);
+      appState.products.unshift(copy);
+      renderAdminProductsList();
+      showToast('Produto duplicado com sucesso!', 'success');
+    }
+
+    async function deleteProductWithConfirm(productId) {
+      const product = appState.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const confirmed = await showConfirmDialog(
+        'Excluir produto',
+        `Tem certeza que deseja excluir permanentemente "${product.name}"? Esta ação não pode ser desfeita.`
+      );
+      if (!confirmed) return;
+
+      await dbDelete('products', productId);
+      appState.products = appState.products.filter(p => p.id !== productId);
+      renderAdminProductsList();
+      showToast('Produto excluído.', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * PRODUCT EDITOR MODAL (CREATE & EDIT WITH IMAGE UPLOAD + SIZES TABLE)
+     * =========================================================================
+     */
+    let editorDraftImages = [];
+    let editorDraftSizes = [];
+
+    function openProductEditorModal(productId = null) {
+      const modal = document.getElementById('product-editor-modal');
+      const title = document.getElementById('editor-modal-title');
+
+      if (productId) {
+        const p = appState.products.find(item => item.id === productId);
+        if (!p) return;
+        title.textContent = 'Editar Produto';
+        document.getElementById('edit-prod-id').value = p.id;
+        document.getElementById('edit-prod-name').value = p.name;
+        document.getElementById('edit-prod-category').value = p.category;
+        document.getElementById('edit-prod-order').value = p.sortOrder || 10;
+        document.getElementById('edit-prod-price').value = p.price;
+        document.getElementById('edit-prod-promo-price').value = p.promoPrice || '';
+        document.getElementById('edit-prod-desc').value = p.description;
+
+        document.getElementById('edit-prod-active').checked = p.isActive;
+        document.getElementById('edit-prod-featured').checked = p.isFeatured;
+        document.getElementById('edit-prod-new').checked = p.isNew;
+        document.getElementById('edit-prod-promo').checked = p.isPromo;
+
+        editorDraftImages = [...(p.images || [])];
+        editorDraftSizes = JSON.parse(JSON.stringify(p.sizes || []));
+      } else {
+        title.textContent = 'Cadastrar Nova Calça';
+        document.getElementById('product-editor-form').reset();
+        document.getElementById('edit-prod-id').value = '';
+        document.getElementById('edit-prod-active').checked = true;
+        document.getElementById('edit-prod-new').checked = true;
+        document.getElementById('edit-prod-order').value = appState.products.length + 1;
+
+        editorDraftImages = [];
+        editorDraftSizes = [
+          { size: '36', stock: 3, blocked: false },
+          { size: '38', stock: 5, blocked: false },
+          { size: '40', stock: 5, blocked: false },
+          { size: '42', stock: 3, blocked: false },
+          { size: '44', stock: 2, blocked: false }
+        ];
+      }
+
+      renderEditorImagesPreview();
+      renderEditorSizesTable();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeProductEditorModal() {
+      const modal = document.getElementById('product-editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleProductPhotosUpload(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          editorDraftImages.push(e.target.result);
+          renderEditorImagesPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function addProductImageUrl() {
+      const input = document.getElementById('edit-prod-img-url-input');
+      const url = input.value.trim();
+      if (!url) return;
+      editorDraftImages.push(url);
+      input.value = '';
+      renderEditorImagesPreview();
+    }
+
+    function removeEditorImage(idx) {
+      editorDraftImages.splice(idx, 1);
+      renderEditorImagesPreview();
+    }
+
+    function renderEditorImagesPreview() {
+      const container = document.getElementById('edit-prod-images-preview');
+      if (editorDraftImages.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-xs text-stone-400 py-3">Nenhuma foto adicionada ainda.</p>`;
+        return;
+      }
+      container.innerHTML = editorDraftImages.map((src, idx) => `
+        <div class="relative aspect-3/4 rounded-xl overflow-hidden border border-stone-200 bg-stone-100 group">
+          <img src="${src}" class="w-full h-full object-cover" />
+          ${idx === 0 ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-stone-900/80 text-white text-[9px] font-semibold">Capa</span>` : ''}
+          <button type="button" onclick="removeEditorImage(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addSizeRowToEditor() {
+      const input = document.getElementById('new-size-label-input');
+      const sz = input.value.trim().toUpperCase();
+      if (!sz) return;
+      if (editorDraftSizes.some(s => s.size === sz)) {
+        showToast('Esta numeração já existe na grade.', 'warning');
+        return;
+      }
+      editorDraftSizes.push({ size: sz, stock: 1, blocked: false });
+      input.value = '';
+      renderEditorSizesTable();
+    }
+
+    function removeSizeRowFromEditor(idx) {
+      editorDraftSizes.splice(idx, 1);
+      renderEditorSizesTable();
+    }
+
+    function updateEditorSizeField(idx, field, value) {
+      if (!editorDraftSizes[idx]) return;
+      if (field === 'stock') {
+        editorDraftSizes[idx].stock = Math.max(0, parseInt(value, 10) || 0);
+      } else if (field === 'blocked') {
+        editorDraftSizes[idx].blocked = Boolean(value);
+      }
+      renderEditorSizesTable();
+    }
+
+    function renderEditorSizesTable() {
+      const tbody = document.getElementById('editor-sizes-tbody');
+      tbody.innerHTML = editorDraftSizes.map((s, idx) => {
+        const available = isSizeAvailable(s);
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-stone-900">${s.size}</td>
+            <td class="py-2.5 px-3">
+              <input type="number" min="0" value="${s.stock}" onchange="updateEditorSizeField(${idx}, 'stock', this.value)" class="w-20 px-2.5 py-1 rounded-lg border border-stone-300 text-xs font-semibold" />
+            </td>
+            <td class="py-2.5 px-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" ${s.blocked ? 'checked' : ''} onchange="updateEditorSizeField(${idx}, 'blocked', this.checked)" class="w-4 h-4 accent-red-600" />
+                <span class="text-stone-600">${s.blocked ? 'Bloqueada' : 'Liberada'}</span>
+              </label>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${available ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+                ${available ? 'Disponível' : 'Indisponível'}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-right">
+              <button type="button" onclick="removeSizeRowFromEditor(${idx})" class="text-red-500 hover:text-red-700 p-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function saveProductFromEditor(event) {
+      event.preventDefault();
+
+      if (editorDraftImages.length === 0) {
+        showToast('Adicione pelo menos uma foto do produto.', 'warning');
+        return;
+      }
+      if (editorDraftSizes.length === 0) {
+        showToast('Adicione pelo menos uma numeração na grade.', 'warning');
+        return;
+      }
+
+      const id = document.getElementById('edit-prod-id').value || `prod-${Date.now()}`;
+      const existing = appState.products.find(p => p.id === id);
+
+      const price = parseFloat(document.getElementById('edit-prod-price').value);
+      const promoRaw = document.getElementById('edit-prod-promo-price').value;
+      const promoPrice = promoRaw ? parseFloat(promoRaw) : null;
+      const isPromoChecked = document.getElementById('edit-prod-promo').checked;
+
+      const productObj = {
+        id,
+        name: document.getElementById('edit-prod-name').value.trim(),
+        category: document.getElementById('edit-prod-category').value.trim(),
+        sortOrder: parseInt(document.getElementById('edit-prod-order').value, 10) || 10,
+        price,
+        promoPrice,
+        isPromo: isPromoChecked && promoPrice && promoPrice < price,
+        description: document.getElementById('edit-prod-desc').value.trim(),
+        isActive: document.getElementById('edit-prod-active').checked,
+        isFeatured: document.getElementById('edit-prod-featured').checked,
+        isNew: document.getElementById('edit-prod-new').checked,
+        images: editorDraftImages,
+        sizes: editorDraftSizes,
+        viewsCount: existing ? (existing.viewsCount || 0) : 0,
+        createdAt: existing ? existing.createdAt : new Date().toISOString()
+      };
+
+      await dbPut('products', productObj);
+
+      if (existing) {
+        const idx = appState.products.findIndex(p => p.id === id);
+        appState.products[idx] = productObj;
+      } else {
+        appState.products.unshift(productObj);
+      }
+
+      closeProductEditorModal();
+      renderAdminProductsList();
+      renderAdminDashboard();
+      showToast('Produto salvo e atualizado na vitrine!', 'success');
+    }
+
+    /**
+     * =========================================================================
+     * ADMIN ORDERS MANAGEMENT & CONTROLLED STOCK DEDUCTION
+     * =========================================================================
+     */
+    function renderAdminOrdersList() {
+      const statusFilter = document.getElementById('admin-order-status-filter').value;
+      let orders = [...appState.orders];
+
+      if (statusFilter !== 'all') {
+        orders = orders.filter(o => o.status === statusFilter);
+      }
+
+      const container = document.getElementById('admin-orders-list');
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200 p-12 text-center">
+            <p class="text-sm text-stone-500">Nenhum pedido encontrado com este filtro.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const statusColors = {
+        'Aguardando confirmação': 'bg-amber-100 text-amber-800 border-amber-200',
+        'Pedido confirmado': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        'Em separação': 'bg-blue-100 text-blue-800 border-blue-200',
+        'Enviado': 'bg-purple-100 text-purple-800 border-purple-200',
+        'Concluído': 'bg-stone-900 text-white border-stone-900',
+        'Cancelado': 'bg-red-100 text-red-700 border-red-200'
+      };
+
+      container.innerHTML = orders.map(order => {
+        const dateStr = new Date(order.createdAt).toLocaleString('pt-BR', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        const cleanPhone = order.customer.phone.replace(/\D/g, '');
+        const waCustomerLink = `https://wa.me/${cleanPhone.startsWith('55') ? cleanPhone : '55' + cleanPhone}`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-100">
+              <div class="flex items-center gap-3">
+                <span class="text-base font-bold text-stone-900">${order.code}</span>
+                <span class="text-xs text-stone-400">${dateStr}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${statusColors[order.status] || 'bg-stone-100'}">
+                  ${order.status}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <select onchange="changeOrderStatus('${order.id}', this.value)" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800">
+                  ${['Aguardando confirmação', 'Pedido confirmado', 'Em separação', 'Enviado', 'Concluído', 'Cancelado'].map(st => `
+                    <option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>
+                  `).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <!-- Customer Info -->
+              <div class="bg-stone-50 p-3.5 rounded-xl space-y-1">
+                <p class="font-bold text-stone-900 uppercase tracking-wider text-[10px]">Cliente</p>
+                <p class="text-sm font-semibold text-stone-900">${order.customer.name}</p>
+                <p class="text-stone-600">Tel: <a href="${waCustomerLink}" target="_blank" class="underline text-emerald-700 font-medium">${order.customer.phone}</a></p>
+                <p class="text-stone-600">${order.customer.city} — ${order.customer.neighborhood}</p>
+                <p class="text-stone-600">Modalidade: <strong>${order.customer.delivery}</strong> ${order.customer.address ? `(${order.customer.address})` : ''}</p>
+                ${order.customer.notes ? `<p class="text-stone-500 italic mt-1">Obs: "${order.customer.notes}"</p>` : ''}
+              </div>
+
+              <!-- Ordered Items -->
+              <div class="bg-stone-50 p-3.5 rounded-xl flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <p class="font-bold text-stone-900 uppercase tracking-wider text-[10px]">Peças Solicitadas</p>
+                  ${order.items.map(item => `
+                    <div class="flex justify-between text-stone-700">
+                      <span><strong>${item.qty}x</strong> ${item.productName} (Tam. <strong>${item.size}</strong>)</span>
+                      <span class="font-medium">${formatBRL(item.subtotal)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="pt-2 mt-2 border-t border-stone-200 flex items-center justify-between text-sm font-bold text-stone-900">
+                  <span>Total</span>
+                  <span>${formatBRL(order.total)}</span>
+                </div>
+              </div>
+            </div>
+
+            ${order.stockDeducted ? `
+              <p class="text-[11px] text-emerald-700 flex items-center gap-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Estoque já baixado para este pedido.
+              </p>
+            ` : `
+              <p class="text-[11px] text-amber-700 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Estoque reservado somente após alterar para "Pedido confirmado".
+              </p>
+            `}
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function changeOrderStatus(orderId, newStatus) {
+      const order = appState.orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const confirmedStatuses = ['Pedido confirmado', 'Em separação', 'Enviado', 'Concluído'];
+
+      // Deduct stock ONLY when moving into confirmed state for the first time
+      if (confirmedStatuses.includes(newStatus) && !order.stockDeducted) {
+        for (const item of order.items) {
+          const product = appState.products.find(p => p.id === item.productId);
+          if (product) {
+            const sizeObj = product.sizes.find(s => s.size === item.size);
+            if (sizeObj) {
+              sizeObj.stock = Math.max(0, Number(sizeObj.stock) - Number(item.qty));
+              await dbPut('products', product);
+            }
+          }
+        }
+        order.stockDeducted = true;
+        showToast('Pedido confirmado e estoque atualizado automaticamente!', 'success');
+      } 
+      // Restore stock if a previously confirmed order is cancelled
+      else if (newStatus === 'Cancelado' && order.stockDeducted) {
+        for (const item of order.items) {
+          const product = appState.products.find(p => p.id === item.productId);
+          if (product) {
+            const sizeObj = product.sizes.find(s => s.size === item.size);
+            if (sizeObj) {
+              sizeObj.stock = Number(sizeObj.stock) + Number(item.qty);
+              await dbPut('products', product);
+            }
+          }
+        }
+        order.stockDeducted = false;
+        showToast('Pedido cancelado e peças devolvidas ao estoque.', 'info');
+      } else {
+        showToast(`Status atualizado para "${newStatus}".`, 'info');
+      }
+
+      order.status = newStatus;
+      await dbPut('orders', order);
+      renderAdminOrdersList();
+      updatePendingOrdersBadge();
+    }
+
+    /**
+     * =========================================================================
+     * ADMIN PROMOTIONS & STOREFRONT EDITOR
+     * =========================================================================
+     */
+    function renderAdminPromotionsList() {
+      const container = document.getElementById('admin-promotions-list');
+      container.innerHTML = appState.products.map(p => {
+        const discount = getDiscountPercent(p);
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${p.images[0] || ''}" class="w-14 h-18 object-cover rounded-xl bg-stone-100 shrink-0" />
+              <div class="min-w-0">
+                <h4 class="text-sm font-semibold text-stone-900 truncate">${p.name}</h4>
+                <p class="text-xs text-stone-500">Original: ${formatBRL(p.price)}</p>
+                ${discount > 0 ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-terracotta-500 text-white text-[10px] font-bold">Promo: ${formatBRL(p.promoPrice)} (-${discount}%)</span>` : `<span class="text-[11px] text-stone-400">Sem promoção ativa</span>`}
+              </div>
+            </div>
+            <button onclick="openProductEditorModal('${p.id}')" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-semibold shrink-0">
+              Configurar
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadStorefrontSettingsIntoForm() {
+      const s = appState.settings;
+      if (!s) return;
+
+      document.getElementById('set-brand-name').value = s.brandName;
+      document.getElementById('set-brand-sub').value = s.brandSub;
+      document.getElementById('set-top-bar').value = s.topBarText;
+      document.getElementById('set-hero-title').value = s.heroTitle;
+      document.getElementById('set-hero-subtitle').value = s.heroSubtitle;
+      document.getElementById('set-hero-cta').value = s.heroCtaText;
+      document.getElementById('set-hero-eyebrow').value = s.heroEyebrow;
+      document.getElementById('set-hero-img').value = s.heroImage;
+
+      document.getElementById('set-show-hero').checked = s.showHero;
+      document.getElementById('set-show-categories').checked = s.showCategories;
+      document.getElementById('set-show-featured').checked = s.showFeatured;
+      document.getElementById('set-show-new').checked = s.showNewArrivals;
+
+      document.getElementById('set-footer-about').value = s.footerAbout;
+      document.getElementById('set-footer-wa').value = s.footerWhatsapp;
+      document.getElementById('set-footer-hours').value = s.footerHours;
+      document.getElementById('set-footer-address').value = s.footerAddress;
+    }
+
+    function handleBannerImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('set-hero-img').value = e.target.result;
+        showToast('Imagem do banner carregada! Clique em Salvar Alterações.', 'info');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveStorefrontSettings() {
+      const updated = {
+        id: 'main_settings',
+        brandName: document.getElementById('set-brand-name').value.trim() || 'ATELIER VÉRTICE',
+        brandSub: document.getElementById('set-brand-sub').value.trim(),
+        topBarText: document.getElementById('set-top-bar').value.trim(),
+        heroTitle: document.getElementById('set-hero-title').value.trim(),
+        heroSubtitle: document.getElementById('set-hero-subtitle').value.trim(),
+        heroCtaText: document.getElementById('set-hero-cta').value.trim(),
+        heroEyebrow: document.getElementById('set-hero-eyebrow').value.trim(),
+        heroImage: document.getElementById('set-hero-img').value.trim(),
+        showHero: document.getElementById('set-show-hero').checked,
+        showCategories: document.getElementById('set-show-categories').checked,
+        showFeatured: document.getElementById('set-show-featured').checked,
+        showNewArrivals: document.getElementById('set-show-new').checked,
+        footerAbout: document.getElementById('set-footer-about').value.trim(),
+        footerWhatsapp: document.getElementById('set-footer-wa').value.trim(),
+        footerHours: document.getElementById('set-footer-hours').value.trim(),
+        footerAddress: document.getElementById('set-footer-address').value.trim()
+      };
+
+      await dbPut('settings', updated);
+      appState.settings = updated;
+      applySettingsToStorefront();
+      showToast('Configurações da vitrine salvas com sucesso!', 'success');
+    }
+
+    /**
+     * =========================================================================
+     * BOOTSTRAP APPLICATION
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await initDatabase();
+        applySettingsToStorefront();
+        updateCartBadgeUI();
+        navigateStore('home');
+        lucide.createIcons();
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('Erro ao carregar dados da loja.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
